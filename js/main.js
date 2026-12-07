@@ -65,34 +65,21 @@ if ("IntersectionObserver" in window) {
   targets.forEach((t) => io.observe(t));
 }
 
-/* ---------- Animations ---------- */
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Scroll reveal: tag elements, then mark them .in when they enter the viewport
+/* ---------- Quiet fade-in as sections scroll into view ---------- */
 const revealGroups = [
-  [".sec .intro", "rv"],
-  [".mission .wrap > *", "rv"],
-  [".gal figure", "rv"],
-  [".post > *", "rv"],
-  [".heard li", "rv"],
-  [".stop", "rv"],
-  [".sdg span", "rv"],
-  [".join-card, .sec > .wrap > h2", "rv"],
-  ["footer .wrap > *", "rv"],
-  [".pano, .mosaic figure, .collage", "rv-img"],
+  ".sec .intro", ".mission > .wrap > *", ".gal figure", ".post > *", ".heard li",
+  ".stop", ".join-card, .sec > .wrap > h2", ".pano, .mosaic figure",
 ];
 const revealed = [];
-revealGroups.forEach(([sel, cls]) => {
+revealGroups.forEach((sel) => {
   document.querySelectorAll(sel).forEach((el) => {
     // stagger siblings that share a parent
     const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
-    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 5) * 0.12 + "s");
-    el.classList.add(cls);
+    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 4) * 0.08 + "s");
+    el.classList.add("rv");
     revealed.push(el);
   });
 });
-const road = document.querySelector(".road");
-if (road) revealed.push(road);
 
 if ("IntersectionObserver" in window) {
   const ro = new IntersectionObserver(
@@ -100,59 +87,12 @@ if ("IntersectionObserver" in window) {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("in");
-        if (e.target.matches(".stat")) countUp(e.target.querySelector("b"));
         ro.unobserve(e.target);
       });
     },
     { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
   );
   revealed.forEach((el) => ro.observe(el));
-  document.querySelectorAll(".stat").forEach((el) => ro.observe(el));
 } else {
   revealed.forEach((el) => el.classList.add("in"));
-}
-
-// Count numbers up (keeps the original text format, e.g. "12–14 ฿", "21.25 ฿")
-function countUp(el) {
-  if (!el || reduceMotion || el.dataset.done) return;
-  el.dataset.done = "1";
-  const final = el.textContent;
-  const nums = [...final.matchAll(/\d+(?:\.\d+)?/g)].map((m) => m[0]);
-  const dur = 1400;
-  const t0 = performance.now();
-  const tick = (t) => {
-    const k = Math.min(1, (t - t0) / dur);
-    const ease = 1 - Math.pow(1 - k, 3);
-    let i = 0;
-    el.textContent = final.replace(/\d+(?:\.\d+)?/g, () => {
-      const s = nums[i++];
-      const dec = (s.split(".")[1] || "").length;
-      return (parseFloat(s) * ease).toFixed(dec);
-    });
-    if (k < 1) requestAnimationFrame(tick);
-    else el.textContent = final;
-  };
-  requestAnimationFrame(tick);
-}
-
-// Reading progress bar under the menu
-const bar = document.querySelector(".progress");
-if (bar) {
-  let ticking = false;
-  const update = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(4) : 0);
-    ticking = false;
-  };
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
-}
-
-// Gentle parallax on the hero scene
-const art = document.querySelector(".hero .art > svg");
-if (art && !reduceMotion) {
-  addEventListener("scroll", () => {
-    const y = Math.min(scrollY, 700);
-    art.style.transform = `translateY(${y * 0.18}px) scale(${1 + y * 0.0002})`;
-  }, { passive: true });
 }
