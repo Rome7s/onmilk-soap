@@ -74,6 +74,7 @@ const revealGroups = [
   [".mission .wrap > *", "rv"],
   [".gal figure", "rv"],
   [".post > *", "rv"],
+  [".heard li", "rv"],
   [".stop", "rv"],
   [".sdg span", "rv"],
   [".join-card, .sec > .wrap > h2", "rv"],
