@@ -67,16 +67,18 @@ if ("IntersectionObserver" in window) {
 
 /* ---------- Quiet fade-in as sections scroll into view ---------- */
 const revealGroups = [
-  ".sec .intro", ".mission > .wrap > *", ".gal figure", ".post > *", ".heard li",
-  ".stop", ".join-card, .sec > .wrap > h2", ".pano, .mosaic figure",
+  [".sec .intro", "rv"], [".mission blockquote", "rv"], [".gal figure", "rv"], [".post > div", "rv"],
+  [".heard li, .steps li", "rv", 0.1], [".stop", "rv", 0.15], [".sdg span", "rv"], [".join-card, .sec > .wrap > h2", "rv"],
+  [".portrait, .pano, .mosaic figure, .voice .photo", "rv-img", 0.15],
+  [".post, .road", "draw", 0],
 ];
 const revealed = [];
-revealGroups.forEach((sel) => {
+revealGroups.forEach(([sel, cls, step = 0.08]) => {
   document.querySelectorAll(sel).forEach((el) => {
     // stagger siblings that share a parent
     const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
-    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 4) * 0.08 + "s");
-    el.classList.add("rv");
+    el.style.setProperty("--d", Math.min(sibs.indexOf(el), 4) * step + "s");
+    el.classList.add(cls);
     revealed.push(el);
   });
 });
