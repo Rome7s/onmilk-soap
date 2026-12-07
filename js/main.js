@@ -98,3 +98,27 @@ if ("IntersectionObserver" in window) {
 } else {
   revealed.forEach((el) => el.classList.add("in"));
 }
+
+/* ---------- Scroll-linked touches (skipped for reduced motion) ---------- */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const nav = document.querySelector(".nav");
+  const heroImg = document.querySelector(".hero .art img");
+  const pano = document.querySelector(".pano img");
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    nav && nav.classList.toggle("scrolled", scrollY > 40);
+    // hero photo pans slowly upward as the page moves
+    if (heroImg && scrollY < innerHeight * 1.2) heroImg.style.objectPosition = `50% ${64 - Math.min(scrollY / innerHeight, 1) * 18}%`;
+    // Mae On panorama drifts sideways while it crosses the screen
+    if (pano) {
+      const r = pano.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) {
+        const k = 1 - (r.top + r.height) / (innerHeight + r.height); // 0 → 1
+        pano.style.objectPosition = `${35 + k * 30}% 50%`;
+      }
+    }
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+}
