@@ -21,3 +21,8 @@ sips -Z 1600 -s formatOptions 80 รูปต้นฉบับ.jpg --out images
 ```
 
 ข้อความอธิบายรูป (alt) แก้ได้ที่ `data-alt="..."` ใน `index.html`
+
+## รูปแม่ออน (มีแล้ว)
+
+`maeon-*.jpg` เป็นภาพจาก Wikimedia Commons ใช้ภายใต้สัญญาอนุญาต Creative Commons
+ต้องคงเครดิตไว้ที่ส่วน "เครดิตภาพประกอบ" ท้ายหน้าเว็บเสมอ ถ้าเปลี่ยนรูป ให้แก้เครดิตใน `index.html` ด้วย

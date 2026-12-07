@@ -208,3 +208,119 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   .stop + .stop{border-top:1px solid var(--line)}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+
+/* =========================================================
+   Mae On section, ribbon, badge, credits
+   ========================================================= */
+.ribbon{margin:18px var(--gut) 0;background:var(--brown);color:#fffcfa;border-radius:999px;overflow:hidden;white-space:nowrap;padding:12px 0}
+.ribbon .track{display:inline-flex;align-items:center;gap:26px;padding-left:26px}
+.ribbon span{font:500 18px/1 var(--serif)}
+.ribbon span:nth-of-type(even){font:400 24px/1 var(--hand)}
+.ribbon i{font-style:normal;color:var(--pink)}
+
+.pano{position:relative;margin:0 0 18px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/5;background:var(--band)}
+.pano img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.pano figcaption,.mosaic figcaption{
+  position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);
+  background:color-mix(in srgb,#fffcfa 90%,transparent);color:#282421;backdrop-filter:blur(6px);
+  border-radius:12px;padding:8px 14px;font-size:13px;line-height:1.5;color:#5e5751
+}
+.pano figcaption b,.mosaic figcaption b{display:block;font:500 16px/1.35 var(--serif);color:#282421}
+.mosaic{display:grid;grid-template-columns:1.35fr 1fr 1.1fr;grid-template-rows:220px 220px;gap:14px}
+.mosaic figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:var(--band)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mosaic figure:hover img,.gal figure:hover .photo > img{transform:scale(1.06)}
+.gal .photo > img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.m-a{grid-row:1/3}.m-b{grid-row:1/3}
+.credit-note{margin:16px 0 0}
+.credit-note a{color:inherit}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--pink) 30%,var(--paper));color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.badge span{color:#c0634f}
+
+.credits{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--soft)}
+.credits summary{cursor:pointer;font-weight:500;color:var(--ink)}
+.credits ul{margin:10px 0 0;padding-left:18px;line-height:1.8}
+.credits a{border:0;text-decoration:underline;text-underline-offset:2px}
+
+.logo-wrap{position:relative;display:inline-block}
+.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 25%,#dfeaf2 60%,#9ec0da55 100%);box-shadow:inset 0 0 0 1px #9ec0da66;pointer-events:none}
+.b1{width:26px;height:26px;right:-6px;top:12%}
+.b2{width:16px;height:16px;left:-10px;bottom:20%}
+.b3{width:11px;height:11px;right:18%;bottom:-8px}
+
+.nav .bar{position:relative}
+.progress{position:absolute;left:18px;right:18px;bottom:2px;height:3px;border-radius:3px;background:var(--sky);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+.road{position:relative}
+.road::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--script);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.road.in::before{transform:scaleX(1)}
+
+@media (max-width:760px){
+  .pano{aspect-ratio:16/8}
+  .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:200px 260px 200px}
+  .m-a{grid-column:1/3;grid-row:1}.m-b{grid-column:1;grid-row:2}.m-c{grid-column:2;grid-row:2}.m-d{grid-column:1/3;grid-row:3}
+  .ribbon span{font-size:15px}.ribbon span:nth-of-type(even){font-size:20px}
+  .m-b figcaption,.m-c figcaption{font-size:0;padding:6px 10px;left:8px;bottom:8px}
+  .m-b figcaption b,.m-c figcaption b{font-size:14px}
+}
+
+/* =========================================================
+   Motion (only when the visitor hasn't asked for reduced motion)
+   ========================================================= */
+@media (prefers-reduced-motion:no-preference){
+  /* hero scene */
+  .cloud{animation:drift 38s linear infinite alternate}
+  .c2{animation-duration:46s;animation-direction:alternate-reverse}
+  .c3{animation-duration:30s}
+  @keyframes drift{to{transform:translateX(90px)}}
+  .blades{transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .tail{transform-box:fill-box;transform-origin:100% 0;animation:swish 2.4s ease-in-out infinite}
+  @keyframes swish{50%{transform:rotate(-16deg)}}
+  .cow{animation:graze 6s ease-in-out infinite}
+  @keyframes graze{50%{transform:translateY(2px)}}
+  .birds{animation:fly 22s linear infinite}
+  @keyframes fly{from{transform:translate(-120px,20px)}to{transform:translate(520px,-30px)}}
+
+  /* hero text */
+  .hero h1 span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span:last-of-type{animation-delay:.15s}
+  .hero .kicker{animation:fadeIn 1s .1s both}
+  .hero .lead-in{animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(36px)}}
+  @keyframes fadeIn{from{opacity:0}}
+
+  /* ribbon marquee */
+  .ribbon .track{animation:marquee 38s linear infinite}
+  .ribbon:hover .track{animation-play-state:paused}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* milk bubbles around the logo */
+  .bubble{animation:float 5s ease-in-out infinite}
+  .b2{animation-delay:-1.6s;animation-duration:6s}
+  .b3{animation-delay:-3s;animation-duration:4.4s}
+  @keyframes float{50%{transform:translateY(-14px)}}
+
+  /* panorama slow pan */
+  .pano img{animation:pan 40s ease-in-out infinite alternate}
+  @keyframes pan{from{object-position:0% 50%}to{object-position:100% 50%}}
+
+  /* milk being poured away */
+  .pour .flow{animation:flow .9s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-32}}
+  .pour .puddle{transform-box:fill-box;transform-origin:center;animation:spread 3s ease-in-out infinite}
+  @keyframes spread{50%{transform:scale(1.08,1.15)}}
+  .pour .splash circle{animation:hop 1.1s ease-out infinite}
+  .pour .splash circle:nth-child(2){animation-delay:.35s}
+  .pour .splash circle:nth-child(3){animation-delay:.7s}
+  @keyframes hop{0%{transform:translateY(0);opacity:1}60%{transform:translateY(-14px);opacity:.9}100%{transform:translateY(0);opacity:0}}
+}
+
+/* scroll reveal — elements get .rv from js/main.js, .in when they scroll into view */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  .rv-img{clip-path:inset(12% 12% 12% 12% round 18px);opacity:.3;transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1),opacity 1.1s;transition-delay:var(--d,0s)}
+  .rv-img.in{clip-path:inset(0 0 0 0 round 0);opacity:1}
+}

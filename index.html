@@ -22,10 +22,12 @@
   <ul>
     <li><a href="#top">หน้าแรก</a></li>
     <li><a href="#about">เกี่ยวกับเรา</a></li>
+    <li><a href="#maeon">แม่ออน</a></li>
     <li><a href="#stories">เรื่องเล่า</a></li>
     <li><a href="#journey">เส้นทางสบู่</a></li>
     <li><a href="#contact">ติดต่อ</a></li>
   </ul>
+  <span class="progress" aria-hidden="true"></span>
 </div></nav>
 
 <!-- ============ HERO ============ -->
@@ -41,24 +43,29 @@
       <g transform="translate(0 -100)">
       <rect y="0" width="1400" height="720" fill="url(#sky)"/>
       <circle class="sun" cx="1060" cy="250" r="70" fill="#fff4dc" opacity=".95"/>
-      <g fill="#fff" opacity=".8"><ellipse cx="300" cy="160" rx="90" ry="22"/><ellipse cx="360" cy="145" rx="60" ry="22"/><ellipse cx="1200" cy="140" rx="80" ry="18"/></g>
+      <g fill="#fff" opacity=".8" class="cloud c1"><ellipse cx="300" cy="160" rx="90" ry="22"/><ellipse cx="360" cy="145" rx="60" ry="22"/></g>
+      <g fill="#fff" opacity=".8" class="cloud c2"><ellipse cx="1200" cy="140" rx="80" ry="18"/><ellipse cx="1150" cy="150" rx="50" ry="14"/></g>
+      <g fill="#fff" opacity=".55" class="cloud c3"><ellipse cx="700" cy="200" rx="60" ry="12"/></g>
+      <g class="birds" fill="none" stroke="#5d7f99" stroke-width="3" stroke-linecap="round"><path d="M560 190 q10 -10 20 0 q10 -10 20 0"/><path d="M610 170 q7 -7 14 0 q7 -7 14 0"/></g>
       <path d="M0 400 L180 300 L300 360 L470 250 L640 350 L800 270 L960 340 L1120 240 L1280 320 L1400 280 V720 H0Z" fill="url(#h1)"/>
       <path d="M470 250 L520 280 L490 285 L455 262Z M1120 240 L1170 270 L1140 274 L1100 255Z" fill="#fffaf0" opacity=".7"/>
       <path d="M0 470 Q200 380 380 440 T760 420 T1120 400 T1400 430 V720 H0Z" fill="url(#h2)"/>
       <path d="M0 540 Q300 480 640 520 T1400 500 V720 H0Z" fill="url(#fld)"/>
       <g stroke="#9cb47a" stroke-width="3" opacity=".6"><path d="M0 600 Q500 560 1400 590" fill="none"/><path d="M0 650 Q600 610 1400 640" fill="none"/></g>
+      <!-- windmill, a nod to Windmill Farm -->
+      <g transform="translate(760 448)"><path d="M-4 0 L-11 140 H11 L4 0Z" fill="#fbf0dc"/><g class="blades" fill="#fffaf0" stroke="#7a5a43" stroke-width="2"><path d="M0 0 L-8 -58 L8 -58Z"/><path d="M0 0 L-8 -58 L8 -58Z" transform="rotate(90)"/><path d="M0 0 L-8 -58 L8 -58Z" transform="rotate(180)"/><path d="M0 0 L-8 -58 L8 -58Z" transform="rotate(270)"/></g><circle r="6" fill="#7a5a43"/></g>
       <g transform="translate(820 500)">
         <rect x="0" y="0" width="150" height="90" fill="#fbf0dc"/><path d="M-14 4 L75 -60 L164 4Z" fill="#c0634f"/><rect x="58" y="34" width="34" height="56" fill="#7a5a43"/>
         <g fill="#7a5a43"><rect x="190" y="70" width="6" height="40"/><rect x="230" y="70" width="6" height="40"/><rect x="270" y="70" width="6" height="40"/><rect x="186" y="78" width="96" height="5"/></g>
       </g>
-      <g transform="translate(1090 560)">
+      <g transform="translate(1090 560)"><g class="cow">
         <ellipse cx="60" cy="88" rx="80" ry="9" fill="#5f7a43" opacity=".35"/>
         <rect x="0" y="0" width="120" height="62" rx="28" fill="#fffaf0"/>
         <path d="M20 8 q22 -6 30 14 q-6 20 -30 14Z M80 30 q22 -10 30 8 q-8 16 -30 6Z" fill="#a07e66"/>
         <g fill="#fffaf0"><rect x="12" y="50" width="12" height="36" rx="5"/><rect x="34" y="50" width="12" height="36" rx="5"/><rect x="80" y="50" width="12" height="36" rx="5"/><rect x="100" y="50" width="12" height="36" rx="5"/></g>
         <g transform="translate(112 -20)"><path d="M6 6 q-4 -14 6 -18 q0 10 6 14Z M34 6 q4 -14 -6 -18 q0 10 -6 14Z" fill="#a07e66"/><ellipse cx="-8" cy="12" rx="12" ry="7" fill="#fffaf0"/><ellipse cx="48" cy="12" rx="12" ry="7" fill="#fffaf0"/><rect x="0" y="0" width="40" height="50" rx="18" fill="#fffaf0"/><rect x="2" y="30" width="36" height="24" rx="12" fill="#f6b8b0"/><circle cx="12" cy="20" r="3.5" fill="#5a4434"/><circle cx="28" cy="20" r="3.5" fill="#5a4434"/></g>
-        <path d="M0 18 q-14 4 -12 26" stroke="#fffaf0" stroke-width="6" fill="none" stroke-linecap="round"/>
-      </g>
+        <path class="tail" d="M0 18 q-14 4 -12 26" stroke="#fffaf0" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g></g>
       <g fill="#6f8f4c"><circle cx="120" cy="520" r="34"/><circle cx="160" cy="505" r="40"/><circle cx="205" cy="522" r="30"/><rect x="155" y="530" width="10" height="40" fill="#7a5a43"/></g>
       </g>
     </svg>
@@ -66,9 +73,9 @@
   <div class="copy">
     <div>
       <p class="kicker">Mae On, Chiang Mai</p>
-      <h1>On Milk<br>Soap</h1>
+      <h1><span>On Milk</span><br><span>Soap</span></h1>
     </div>
-    <div>
+    <div class="lead-in">
       <p class="sub">เรื่องเล่าจากน้ำนมแม่ออน</p>
       <p>เส้นทางของสบู่น้ำนมหนึ่งก้อน ที่เริ่มต้นจากฟาร์มโคนมในหุบเขาแม่ออน จังหวัดเชียงใหม่ จนมาถึงมือคุณ</p>
       <div class="rule-links">
@@ -79,13 +86,38 @@
   </div>
 </div></header>
 
+<!-- ============ RIBBON ============ -->
+<div class="ribbon" aria-hidden="true"><div class="track">
+  <span>น้ำนมแม่ออน</span><i>✦</i><span>Windmill Farm</span><i>✦</i><span>สบู่ทำมือ</span><i>✦</i><span>Mae On, Chiang Mai</span><i>✦</i><span>ไม่เททิ้งอีกต่อไป</span><i>✦</i><span>Fresh Milk Soap</span><i>✦</i>
+  <span>น้ำนมแม่ออน</span><i>✦</i><span>Windmill Farm</span><i>✦</i><span>สบู่ทำมือ</span><i>✦</i><span>Mae On, Chiang Mai</span><i>✦</i><span>ไม่เททิ้งอีกต่อไป</span><i>✦</i><span>Fresh Milk Soap</span><i>✦</i>
+</div></div>
+
 <!-- ============ MISSION ============ -->
 <section class="sec mission" id="about"><span class="tab">Our Mission</span><div class="wrap">
-  <img class="logo" src="images/logo.jpg" alt="โลโก้ On Milk Soap">
+  <div class="logo-wrap"><img class="logo" src="images/logo.jpg" alt="โลโก้ On Milk Soap"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span></div>
   <div>
     <blockquote>เราเชื่อว่าน้ำนมทุกหยดจากฟาร์มแม่ออนมีคุณค่า ไม่ควรถูกเททิ้ง เราจึงเปลี่ยนน้ำนมส่วนเกินให้เป็นสบู่ที่อ่อนโยนต่อผิว และเล่าเรื่องของเกษตรกรผู้อยู่เบื้องหลังทุกก้อน</blockquote>
     <p class="note">โครงการนวัตกรเพื่อสังคมรุ่นเยาว์ · งานเสริมทักษะวิชาการเปิดกล่องชอล์ก ปีที่ 24</p>
   </div>
+</div></section>
+
+<!-- ============ MAE ON ============ -->
+<section class="sec" id="maeon"><span class="tab">Hello, Mae On</span><div class="wrap">
+  <div class="intro">
+    <h2>รู้จักแม่ออน</h2>
+    <p class="lede">แม่ออนเป็นอำเภอทางทิศตะวันออกของตัวเมืองเชียงใหม่ ล้อมรอบด้วยทิวเขา ป่า น้ำตก และน้ำพุร้อน และเป็นบ้านของเกษตรกรโคนมที่เราทำงานด้วย</p>
+  </div>
+  <figure class="pano">
+    <img src="images/maeon-reservoir.jpg" alt="อ่างเก็บน้ำห้วยแม่ออน ล้อมรอบด้วยทิวเขา" loading="lazy">
+    <figcaption><b>อ่างเก็บน้ำห้วยแม่ออน</b>แหล่งน้ำกลางหุบเขาของอำเภอแม่ออน</figcaption>
+  </figure>
+  <div class="mosaic">
+    <figure class="m-a"><img src="images/maeon-kampong.jpg" alt="ถนนในหมู่บ้านแม่กำปอง บ้านไม้และร้านค้าริมทาง" loading="lazy"><figcaption><b>หมู่บ้านแม่กำปอง</b>ชุมชนบนดอยที่มีชื่อเสียงด้านการท่องเที่ยวโดยชุมชน</figcaption></figure>
+    <figure class="m-b"><img src="images/maeon-hotspring.jpg" alt="น้ำพุร้อนสันกำแพงพุ่งขึ้นจากบ่อธรรมชาติ" loading="lazy"><figcaption><b>น้ำพุร้อนสันกำแพง</b>น้ำพุร้อนธรรมชาติในอำเภอแม่ออน</figcaption></figure>
+    <figure class="m-c"><img src="images/maeon-viewpoint.jpg" alt="ระเบียงไม้ชมวิวทิวเขาที่ตำบลห้วยแก้ว" loading="lazy"><figcaption><b>จุดชมวิวห้วยแก้ว</b>ทิวเขาสลับซับซ้อนของตำบลห้วยแก้ว</figcaption></figure>
+    <figure class="m-d"><img src="images/maeon-ridge.jpg" alt="สันเขาที่มีดอกไม้ป่าสีแดงและโขดหิน มองเห็นทิวเขาไกล ๆ" loading="lazy"><figcaption><b>สันเขาห้วยแก้ว</b>ดอกไม้ป่า โขดหิน และอากาศเย็นบนดอย</figcaption></figure>
+  </div>
+  <p class="note credit-note">ภาพถ่ายแม่ออนจาก Wikimedia Commons ใช้ภายใต้สัญญาอนุญาต Creative Commons · <a href="#credits">ดูเครดิตภาพ</a></p>
 </div></section>
 
 <!-- ============ GALLERY ============ -->
@@ -103,7 +135,24 @@
     </figure>
     <figure>
       <div class="photo" data-photo="images/gallery-2-milk.jpg" data-alt="น้ำนมดิบส่วนเกินจากตลาด">
-        <svg viewBox="0 0 400 260" aria-hidden="true"><rect width="400" height="260" fill="#fbf0dc"/><rect y="190" width="400" height="70" fill="#e8d3b4"/><g transform="translate(120 60)"><path d="M10 0 H70 V20 L86 44 V150 H-6 V44 L10 20Z" fill="#fff" stroke="#9ec0da" stroke-width="5"/><rect x="-6" y="80" width="92" height="70" fill="#9ec0da" opacity=".35"/></g><g transform="translate(230 110)"><path d="M0 0 H60 L70 100 H-10Z" fill="#c9b49e"/><ellipse cx="30" cy="0" rx="30" ry="8" fill="#fffaf0"/></g><path d="M200 40 q8 16 0 24 q-8 -8 0 -24Z" fill="#9ec0da"/></svg>
+        <!-- animated: milk poured away from a can -->
+        <svg class="pour" viewBox="0 0 400 260" aria-hidden="true">
+          <rect width="400" height="260" fill="#fbf0dc"/><rect y="200" width="400" height="60" fill="#e8d3b4"/>
+          <g fill="#d8c3a5" opacity=".6"><ellipse cx="60" cy="226" rx="18" ry="4"/><ellipse cx="350" cy="240" rx="22" ry="4"/></g>
+          <ellipse class="puddle" cx="240" cy="220" rx="78" ry="13" fill="#fffdf8"/>
+          <ellipse cx="240" cy="218" rx="40" ry="5" fill="#fff" opacity=".9"/>
+          <path class="stream" d="M158 75 C 192 70, 220 125, 232 214" fill="none" stroke="#fffdf8" stroke-width="12" stroke-linecap="round"/>
+          <path class="flow" d="M158 75 C 192 70, 220 125, 232 214" fill="none" stroke="#dfeaf2" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 22"/>
+          <g class="splash" fill="#fffdf8"><circle cx="214" cy="206" r="4"/><circle cx="252" cy="204" r="3"/><circle cx="226" cy="198" r="2.5"/></g>
+          <g transform="translate(110 112) rotate(40)">
+            <rect x="-30" y="-40" width="60" height="84" rx="9" fill="#e3ebf1" stroke="#7d9bb3" stroke-width="3"/>
+            <path d="M-30 -22 H30" stroke="#7d9bb3" stroke-width="3"/><path d="M-30 26 H30" stroke="#7d9bb3" stroke-width="3"/>
+            <path d="M-22 -40 L-15 -56 H15 L22 -40Z" fill="#e3ebf1" stroke="#7d9bb3" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="-18" y="-62" width="36" height="7" rx="3" fill="#cfdbe5" stroke="#7d9bb3" stroke-width="3"/>
+            <path d="M-30 -8 q-16 0 -16 16 q0 16 16 16" fill="none" stroke="#7d9bb3" stroke-width="4"/>
+          </g>
+          <g fill="#7a5a43" font-family="Sarabun,sans-serif" font-size="13"><text x="292" y="58">ราคาตก</text><path d="M300 66 l18 22 m-6 0 h6 v-6" stroke="#c0634f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
       </div>
       <figcaption><b>น้ำนมที่เหลือจากตลาด</b>เมื่อนมล้นตลาด น้ำนมดิบคุณภาพดีจำนวนมากต้องถูกเททิ้ง</figcaption>
     </figure>
@@ -149,9 +198,10 @@
       <blockquote class="quote">“คำพูดของเกษตรกรจากการสัมภาษณ์ — ทีมงานเติมภายหลัง”</blockquote>
     </figure>
     <div>
-      <div class="meta"><span>ตอนที่ 2</span><span>ลงพื้นที่</span></div>
+      <div class="meta"><span>ตอนที่ 2</span><span>ลงพื้นที่</span><span>วินด์มิลล์ ฟาร์ม</span></div>
       <h3>ฟังเสียงเกษตรกรโคนม</h3>
-      <p>ทีมของเราลงพื้นที่ฟาร์มโคนมในอำเภอแม่ออน เพื่อสัมภาษณ์เกษตรกรโดยตรง ทำความเข้าใจปัญหาที่เกิดขึ้นจริง และถามว่าเขาต้องการให้ช่วยอย่างไร ก่อนจะออกแบบผลิตภัณฑ์ร่วมกัน</p>
+      <p>ทีมของเราลงพื้นที่ <b>วินด์มิลล์ ฟาร์ม (Windmill Farm)</b> ฟาร์มโคนมในอำเภอแม่ออน เพื่อสัมภาษณ์เกษตรกรโดยตรง ทำความเข้าใจปัญหาที่เกิดขึ้นจริง และถามว่าเขาต้องการให้ช่วยอย่างไร ก่อนจะออกแบบผลิตภัณฑ์ร่วมกัน</p>
+      <p class="badge"><span aria-hidden="true">★</span> ฟาร์มชนะเลิศเกษตรกรโคนมรุ่นใหม่ดีเด่น ปี 2567</p>
     </div>
   </article>
 
@@ -176,7 +226,7 @@
     <p class="lede">สิ่งที่เกิดขึ้นเมื่อคุณเลือกใช้ On Milk Soap</p>
   </div>
   <div class="road">
-    <div class="stop"><i>stop 01</i><h3>ฟาร์มแม่ออน</h3><p>วัวนมให้น้ำนมคุณภาพดีจากหุบเขาแม่ออน</p></div>
+    <div class="stop"><i>stop 01</i><h3>ฟาร์มแม่ออน</h3><p>วัวนมจากวินด์มิลล์ ฟาร์ม ให้น้ำนมคุณภาพดีจากหุบเขาแม่ออน</p></div>
     <div class="stop"><i>stop 02</i><h3>ไม่ต้องเททิ้ง</h3><p>น้ำนมส่วนเกินถูกนำมาใช้ ลดก๊าซมีเทนจากนมที่เน่าเสีย</p></div>
     <div class="stop"><i>stop 03</i><h3>รายได้กลับสู่ชุมชน</h3><p>เกษตรกรมีช่องทางขายใหม่ ไม่ต้องพึ่งตลาดเดียว</p></div>
     <div class="stop"><i>stop 04</i><h3>ถึงมือคุณ</h3><p>สบู่อ่อนโยน พร้อมเรื่องราวของคนที่อยู่เบื้องหลัง</p></div>
@@ -213,9 +263,20 @@
 <!-- ============ FOOTER ============ -->
 <footer><div class="wrap">
   <img src="images/logo.jpg" alt="On Milk Soap">
-  <div><span class="lab">From</span><p><b>On Milk Soap</b></p><p>สบู่น้ำนมจากเกษตรกรโคนมแม่ออน</p><p>อำเภอแม่ออน จังหวัดเชียงใหม่</p></div>
+  <div><span class="lab">From</span><p><b>On Milk Soap</b></p><p>สบู่น้ำนมจากเกษตรกรโคนมแม่ออน</p><p>ฟาร์มพันธมิตร: วินด์มิลล์ ฟาร์ม</p><p>อำเภอแม่ออน จังหวัดเชียงใหม่</p></div>
   <div><span class="lab">Project</span><p>นวัตกรเพื่อสังคมรุ่นเยาว์ · เปิดกล่องชอล์ก ปีที่ 24</p><p>โรงเรียนวารีเชียงใหม่</p></div>
-  <div><span class="lab">Explore</span><p><a href="#stories">บันทึกจากฟาร์ม</a></p><p><a href="#journey">เส้นทางสบู่</a></p><p class="note">© 2569 On Milk Soap</p></div>
+  <div><span class="lab">Explore</span><p><a href="#maeon">รู้จักแม่ออน</a></p><p><a href="#stories">บันทึกจากฟาร์ม</a></p><p><a href="#journey">เส้นทางสบู่</a></p><p class="note">© 2569 On Milk Soap</p></div>
+  <details class="credits" id="credits">
+    <summary>เครดิตภาพประกอบ</summary>
+    <ul>
+      <li>อ่างเก็บน้ำห้วยแม่ออน — <a href="https://commons.wikimedia.org/wiki/File:2014_Huai_Mae_On.jpg" rel="noopener" target="_blank">Takeaway</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a> (ตัดส่วนภาพ)</li>
+      <li>หมู่บ้านแม่กำปอง — <a href="https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%81%E0%B8%B3%E0%B8%9B%E0%B8%AD%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88.jpg" rel="noopener" target="_blank">Zeuzcloud8</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a></li>
+      <li>น้ำพุร้อนสันกำแพง — <a href="https://commons.wikimedia.org/wiki/File:Sankamphaeng001.JPG" rel="noopener" target="_blank">Taguelmoust</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a></li>
+      <li>จุดชมวิวห้วยแก้ว — <a href="https://commons.wikimedia.org/wiki/File:Huai_Kaeo,_Mae_On_District,_Chiang_Mai,_Thailand_-_panoramio_(6).jpg" rel="noopener" target="_blank">mohigan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a></li>
+      <li>สันเขาห้วยแก้ว — <a href="https://commons.wikimedia.org/wiki/File:Huai_Kaeo,_Mae_On_District,_Chiang_Mai,_Thailand_-_panoramio_(13).jpg" rel="noopener" target="_blank">mohigan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener" target="_blank">CC BY-SA 3.0</a></li>
+      <li>ภาพลงพื้นที่วินด์มิลล์ ฟาร์ม — ทีม On Milk Soap · ภาพวาดประกอบ — On Milk Soap</li>
+    </ul>
+  </details>
 </div></footer>
 
 </body>
