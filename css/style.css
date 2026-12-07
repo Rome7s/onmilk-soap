@@ -108,8 +108,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--script);outline-off
 
 /* ---------- Mission ---------- */
 .mission .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.mission .logo{width:clamp(120px,16vw,200px);border-radius:50%;background:#fff;aspect-ratio:1;object-fit:cover;box-shadow:0 10px 40px #2824211a}
-.mission blockquote{font:400 clamp(22px,2.6vw,32px)/1.6 var(--display);margin:0 0 18px;max-width:30em}
+.mission .portrait{margin:0;width:clamp(220px,28vw,360px)}
+.mission .portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--band)}
+.mission .portrait figcaption{padding-top:10px;font-size:14px;line-height:1.5;color:var(--soft)}
+.mission blockquote{font:400 clamp(22px,2.6vw,32px)/1.6 var(--display);margin:0;max-width:30em}
 
 /* ---------- Gallery ---------- */
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:28px}
@@ -222,6 +224,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 
 @media (max-width:760px){
   .pano img{aspect-ratio:16/8}
+  .mission .portrait{width:100%}
   .mosaic{grid-template-columns:minmax(0,1fr)}
 }
 
