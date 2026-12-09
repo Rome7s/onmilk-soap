@@ -68,9 +68,9 @@ if ("IntersectionObserver" in window) {
 /* ---------- Quiet fade-in as sections scroll into view ---------- */
 const revealGroups = [
   [".sec .intro", "rv"], [".mission blockquote", "rv"], [".gal figure", "rv"], [".post > div", "rv"],
-  [".heard li, .steps li", "rv", 0.1], [".stop", "rv", 0.15], [".sdg span", "rv"], [".join-card, .sec > .wrap > h2", "rv"],
+  [".heard li, .steps li", "rv", 0.1], [".facts li", "rv", 0.12], [".calc, .loop", "rv"], [".chart", "grow", 0.12], [".sdg span", "rv"], [".join-card, .sec > .wrap > h2", "rv"],
   [".portrait, .pano, .mosaic figure, .voice .photo", "rv-img", 0.15],
-  [".post, .road", "draw", 0],
+  [".post", "draw", 0],
 ];
 const revealed = [];
 revealGroups.forEach(([sel, cls, step = 0.08]) => {
@@ -121,4 +121,51 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+}
+
+/* ---------- Charts: hover tooltip on bars ---------- */
+const tip = document.createElement("div");
+tip.className = "tip";
+tip.hidden = true;
+document.body.append(tip);
+document.querySelectorAll("[data-tip]").forEach((el) => {
+  el.addEventListener("pointerenter", () => { tip.textContent = el.dataset.tip; tip.hidden = false; });
+  el.addEventListener("pointermove", (e) => { tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px"; });
+  el.addEventListener("pointerleave", () => { tip.hidden = true; });
+});
+document.querySelectorAll(".nodes li").forEach((li, i) => li.style.setProperty("--i", i));
+
+/* ---------- "What does a bar save" calculator ----------
+   Estimates — update when the team confirms the real recipe. */
+const CALC = { mlPerBar: 30, price: [89, 120], outsiderPerKg: 5, cartonMl: 200, maxCartons: 9 };
+const bars = document.getElementById("bars");
+if (bars) {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, d = 0) => n.toLocaleString("th-TH", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const chips = document.querySelectorAll(".chips button");
+  const carton = (f) =>
+    `<svg class="carton" viewBox="0 0 30 46">` +
+    `<path class="body" d="M4 14 9 4h12l5 10v29H4z"/>` +
+    `<rect class="milk" x="5" width="20" y="${43 - 28 * f}" height="${28 * f}" rx="1"/>` +
+    `<path d="M4 14h22" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>`;
+  const render = () => {
+    const n = +bars.value;
+    const ml = n * CALC.mlPerBar;
+    const boxes = ml / CALC.cartonMl;
+    $("bars-out").value = n;
+    $("ml").textContent = fmt(ml);
+    $("cartons-n").textContent = fmt(boxes, boxes < 10 ? 2 : 0).replace(/\.?0+$/, "") || "0";
+    $("v-out").textContent = fmt((ml / 1000) * CALC.outsiderPerKg, 2) + " ฿";
+    $("v-soap").textContent = `${fmt(n * CALC.price[0])}–${fmt(n * CALC.price[1])} ฿`;
+    const full = Math.min(Math.floor(boxes), CALC.maxCartons);
+    let html = "";
+    for (let i = 0; i < full; i++) html += carton(1);
+    if (full < CALC.maxCartons && boxes - full > 0.001) html += carton(boxes - full);
+    if (boxes > CALC.maxCartons) html += `<span class="more">+${fmt(Math.ceil(boxes - CALC.maxCartons))}</span>`;
+    $("cartons").innerHTML = html;
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(+c.dataset.n === n)));
+  };
+  bars.addEventListener("input", render);
+  chips.forEach((c) => c.addEventListener("click", () => { bars.value = c.dataset.n; render(); }));
+  render();
 }
