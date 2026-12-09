@@ -4,7 +4,8 @@
 
 | ชื่อไฟล์ | ตำแหน่งบนเว็บ |
 |---|---|
-| `onmilk-soap.jpg` | ภาพใหญ่ด้านบนสุด (สบู่ On Milk) |
+| `onmilk-packaging.jpg` | ภาพใหญ่ด้านบนสุด (สบู่และกล่องบรรจุภัณฑ์ On Milk) |
+| `onmilk-soap.jpg` | ภาพสบู่ต้นฉบับ (ใช้ตัดเป็น gallery-3-soap.jpg) |
 | `gallery-3-soap.jpg` | มากกว่าก้อนสบู่ — สบู่น้ำนมแม่ออน (ภาพตัดใกล้) |
 | `windmill-farm-owner.jpg` | ส่วน "เกี่ยวกับเรา" (ตัดจาก `windmill-farm-visit.jpg`) |
 | `windmill-farm-team.jpg` | บันทึกจากฟาร์ม ตอนที่ 2 — ฟังเสียงเกษตรกร |

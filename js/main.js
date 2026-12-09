@@ -109,7 +109,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     ticking = false;
     nav && nav.classList.toggle("scrolled", scrollY > 40);
     // hero photo pans slowly upward as the page moves
-    if (heroImg && scrollY < innerHeight * 1.2) heroImg.style.objectPosition = `50% ${64 - Math.min(scrollY / innerHeight, 1) * 18}%`;
+    if (heroImg && scrollY < innerHeight * 1.2) heroImg.style.objectPosition = `50% ${58 - Math.min(scrollY / innerHeight, 1) * 10}%`;
     // Mae On panorama drifts sideways while it crosses the screen
     if (pano) {
       const r = pano.getBoundingClientRect();

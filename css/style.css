@@ -94,7 +94,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--script);outline-off
 .hero{background:var(--sky);margin:-72px 0 0;padding:96px var(--gut) var(--gut)}
 .hero .card{background:#fffcfa;color:#282421;border-radius:var(--r);overflow:hidden}
 .hero .art{aspect-ratio:1400/620;max-height:62vh;width:100%;background:var(--band)}
-.hero .art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 64%}
+.hero .art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .hero .copy{
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;
   padding:clamp(22px,4vw,48px) clamp(18px,4vw,48px) clamp(26px,4vw,48px);
