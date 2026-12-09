@@ -9,6 +9,10 @@
 //   QWEN_BASE_URL  optional  default https://dashscope-intl.aliyuncs.com/compatible-mode/v1
 //                            (use https://dashscope.aliyuncs.com/compatible-mode/v1 for a China-region key)
 //   QWEN_MODEL     optional  default qwen-plus
+//
+// Any OpenAI-compatible gateway works the same way, e.g. the 9arm gateway:
+//   QWEN_BASE_URL=https://gateway.9arm.co/v1   QWEN_MODEL=qwen3.8-27b-fp8
+// Qwen3 "thinking" text (<think>…</think> or reasoning_content) is never shown to visitors.
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -126,10 +130,10 @@ async function handleChat(req, res) {
         model: QWEN_MODEL,
         stream: true,
         temperature: 0.6,
-        max_tokens: 500,
+        max_tokens: 1500,
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
       }),
-      signal: AbortSignal.timeout(45_000),
+      signal: AbortSignal.timeout(90_000),
     });
   } catch (e) {
     console.error("qwen fetch failed:", e.message);
@@ -144,6 +148,37 @@ async function handleChat(req, res) {
   res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
   const decoder = new TextDecoder();
   let buf = "";
+  // drop <think>…</think> blocks that some Qwen3 servers put inside the answer
+  let pending = "", thinking = false, started = false;
+  const emit = (piece) => {
+    pending += piece;
+    for (;;) {
+      if (thinking) {
+        const end = pending.indexOf("</think>");
+        if (end < 0) { pending = pending.slice(-8); return; }
+        pending = pending.slice(end + 8);
+        thinking = false;
+        continue;
+      }
+      const start = pending.indexOf("<think>");
+      if (start >= 0) {
+        out(pending.slice(0, start));
+        pending = pending.slice(start + 7);
+        thinking = true;
+        continue;
+      }
+      // keep a short tail in case "<think>" is split across chunks
+      const keep = pending.lastIndexOf("<");
+      const safe = keep >= 0 && pending.length - keep < 7 ? keep : pending.length;
+      out(pending.slice(0, safe));
+      pending = pending.slice(safe);
+      return;
+    }
+  };
+  const out = (t) => {
+    if (!started) { t = t.replace(/^\s+/, ""); if (!t) return; started = true; }
+    res.write(t);
+  };
   try {
     for await (const chunk of upstream.body) {
       buf += decoder.decode(chunk, { stream: true });
@@ -156,13 +191,14 @@ async function handleChat(req, res) {
         if (data === "[DONE]") continue;
         try {
           const piece = JSON.parse(data).choices?.[0]?.delta?.content;
-          if (piece) res.write(piece);
+          if (piece) emit(piece);
         } catch { /* ignore keep-alive or partial lines */ }
       }
     }
   } catch (e) {
     console.error("qwen stream broke:", e.message);
   }
+  if (!thinking && pending) out(pending);
   res.end();
 }
 
