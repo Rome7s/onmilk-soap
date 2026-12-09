@@ -32,7 +32,7 @@
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="top"><div class="card">
-  <div class="art"><img src="images/onmilk-packaging.jpg" width="2000" height="1500" fetchpriority="high" alt="สบู่น้ำนม On Milk ก้อนสีครีม วางคู่กับกล่องกระดาษคราฟต์ ด้านหน้ามีโลโก้วัวและภาพทุ่งเลี้ยงวัว ด้านหลังมี QR Code พาไปอ่านเรื่องราว"></div>
+  <div class="art"><svg class="badge-spin" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="bcirc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="58"/><text><textPath href="#bcirc">น้ำนมแม่ออน 100% · ทำมือ · ไม่ต้องเททิ้ง ·</textPath></text><g class="drop"><path d="M60 40c8 11 12 17 12 23a12 12 0 0 1-24 0c0-6 4-12 12-23z"/></g></svg><div class="art-img"><img src="images/onmilk-packaging.jpg" width="2000" height="1500" fetchpriority="high" alt="สบู่น้ำนม On Milk ก้อนสีครีม วางคู่กับกล่องกระดาษคราฟต์ ด้านหน้ามีโลโก้วัวและภาพทุ่งเลี้ยงวัว ด้านหลังมี QR Code พาไปอ่านเรื่องราว"></div></div>
   <div class="copy">
     <div>
       <p class="kicker">อำเภอแม่ออน จังหวัดเชียงใหม่</p>
@@ -51,7 +51,9 @@
 </div></header>
 
 <!-- ============ MISSION ============ -->
-<section class="sec mission" id="about"><span class="tab">เกี่ยวกับเรา</span><div class="wrap">
+<div class="ticker" aria-hidden="true"><div class="ticker-in"><div><span>สบู่จากน้ำนมแม่ออน</span><i></i><span>ทำมือโดยครอบครัวเกษตรกร</span><i></i><span>น้ำนมไม่ต้องเททิ้ง</span><i></i><span>ของฝากจากเชียงใหม่</span><i></i><span>สแกน QR อ่านเรื่องราวฟาร์ม</span><i></i></div><div><span>สบู่จากน้ำนมแม่ออน</span><i></i><span>ทำมือโดยครอบครัวเกษตรกร</span><i></i><span>น้ำนมไม่ต้องเททิ้ง</span><i></i><span>ของฝากจากเชียงใหม่</span><i></i><span>สแกน QR อ่านเรื่องราวฟาร์ม</span><i></i></div></div></div>
+
+<section class="sec mission c-pink" id="about"><span class="tab">เกี่ยวกับเรา</span><div class="wrap">
   <figure class="portrait"><img src="images/windmill-farm-owner.jpg" width="660" height="660" loading="lazy" alt="เจ้าของวินด์มิลล์ ฟาร์ม ยืนเล่าเรื่องการเลี้ยงโคนม หน้าโรงเรือนของฟาร์ม"><figcaption>เจ้าของวินด์มิลล์ ฟาร์ม เล่าเรื่องน้ำนมส่วนเกินให้ทีมของเราฟัง</figcaption></figure>
   <div>
     <blockquote>เราเชื่อว่าน้ำนมทุกหยดจากฟาร์มแม่ออนมีคุณค่า ไม่ควรถูกเททิ้ง เราจึงเปลี่ยนน้ำนมส่วนเกินให้เป็นสบู่ที่อ่อนโยนต่อผิว และเล่าเรื่องของเกษตรกรผู้อยู่เบื้องหลังทุกก้อน</blockquote>
@@ -59,7 +61,7 @@
 </div></section>
 
 <!-- ============ MAE ON ============ -->
-<section class="sec" id="maeon"><span class="tab">แม่ออน</span><div class="wrap">
+<section class="sec c-sky" id="maeon"><span class="tab">แม่ออน</span><div class="wrap">
   <div class="intro">
     <h2>รู้จักแม่ออน</h2>
     <p class="lede">แม่ออนเป็นอำเภอทางทิศตะวันออกของตัวเมืองเชียงใหม่ ล้อมรอบด้วยทิวเขา ป่า น้ำตก และน้ำพุร้อน และเป็นบ้านของเกษตรกรโคนมที่เราทำงานด้วย</p>
@@ -76,7 +78,7 @@
 </div></section>
 
 <!-- ============ GALLERY ============ -->
-<section class="sec band"><span class="tab">ที่มาของสบู่</span><div class="wrap">
+<section class="sec c-cream"><span class="tab">ที่มาของสบู่</span><div class="wrap">
   <div class="intro">
     <h2>มากกว่าก้อนสบู่</h2>
     <p class="lede">ทุกก้อนเก็บเรื่องราวของผู้คน ผืนดิน และวิถีชีวิตของชาวแม่ออนเอาไว้</p>
@@ -84,27 +86,76 @@
   <div class="gal">
     <figure>
       <div class="photo art" data-photo="images/gallery-1-farm.jpg" data-alt="เกษตรกรรีดนมวัวยามเช้าที่ฟาร์มแม่ออน">
-      <svg class="art-farm" viewBox="0 0 400 260" role="img" aria-label="ภาพวาดลายเส้น: พระอาทิตย์กำลังขึ้นหลังทิวเขาแม่ออน วัวกำลังเล็มหญ้าข้างโรงเรือน">
-        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset=".75" class="sky-bot"/></linearGradient></defs>
+      <svg class="art-farm" viewBox="0 0 400 260" role="img" aria-label="ภาพวาด: เช้าตรู่ที่ฟาร์มโคนมแม่ออน พระอาทิตย์ขึ้นหลังทิวเขา วัวนมสองตัวยืนอยู่ในทุ่งหญ้า">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset=".8" class="sky-bot"/></linearGradient></defs>
         <rect width="400" height="260" fill="url(#sky1)"/>
-        <g class="sun"><circle cx="292" cy="112" r="26"/><g class="rays"><path d="M292 72v-10M318 82l7-7M332 112h10M266 82l-7-7M252 112h-10"/></g></g>
-        <path class="hill back" d="M0 140c40-26 78-34 112-18s52-8 86-22 72 6 104 18 64-12 98-4v146H0z"/>
-        <path class="hill" d="M0 186c70-22 150-28 230-16s120-6 170-14v104H0z"/>
+        <g class="sun"><circle cx="300" cy="104" r="30"/><g class="rays"><path d="M300 58v-10M330 70l7-7M346 104h10M270 70l-7-7M254 104h-10"/></g></g>
+        <g class="cloud"><path d="M70 62c0-8 10-12 16-7 3-8 16-8 18 1 8-1 11 8 5 11H72c-3 0-4-3-2-5z"/></g>
+        <g class="birds ln"><path d="M150 54q5-5 10 0q5-5 10 0"/><path d="M178 42q4-4 8 0q4-4 8 0"/></g>
+        <path class="hill back" d="M0 132c40-26 78-34 112-18s52-8 86-22 72 6 104 18 64-12 98-4v154H0z"/>
+        <path class="hill" d="M0 176c70-22 150-28 230-16s120-6 170-14v114H0z"/>
         <g class="ln">
-          <path d="M44 186v-34l22-16 22 16v34M44 152h44M58 186v-16h16v16M66 136v-6"/>
-          <path d="M100 184v-14M116 183v-14M132 182v-14M100 175h32"/>
-          <path d="M346 176v-18m0 0c-8-2-10-14-2-20 2-8 12-6 12 2 8 4 4 16-6 18M364 175v-12m0 0c-5-2-6-10-1-13 1-5 8-4 8 1 5 3 2 11-4 12"/>
-          <path class="grass" d="M28 222l3-7 2 7M150 232l3-8 3 8M312 228l2-7 3 7M372 220l2-6 3 6"/>
+          <path d="M22 178v-34l22-16 22 16v34M22 144h44M36 178v-16h16v16M44 128v-6"/>
+          <path d="M76 176v-14M92 175v-14M108 174v-14M124 173v-14M76 167h48"/>
+          <path d="M20 232c40-6 90-8 140-4"/>
         </g>
-        <g class="cow" transform="translate(206 176)">
-          <rect class="cow-body" x="0" y="0" width="60" height="28" rx="10"/>
-          <path class="spot" d="M14 4c8-2 14 4 10 10s-14 4-14-2 0-7 4-8zM40 12c6 0 9 6 5 10s-12 2-11-3 2-7 6-7z"/>
-          <path d="M8 27v17M17 28v16M44 28v16M53 27v17"/>
-          <g class="cow-head"><path d="M3 7C-3 10-6 15-8 21"/><rect class="cow-body" x="-17" y="19" width="14" height="21" rx="6" transform="rotate(16 -10 29)"/><path d="M-5 21l7-3M-15 22l-6-2"/></g>
-          <path class="tail" d="M60 7c6 4 7 14 5 22l3 4"/>
-        </g>
-        <g class="birds ln"><path d="M150 64q5-5 10 0q5-5 10 0"/><path d="M178 52q4-4 8 0q4-4 8 0"/></g>
-        <text class="clock" x="22" y="34">05.00 น.</text>
+        <g class="holstein far-cow" transform="translate(162 125) scale(-.42 .42)">
+  <ellipse class="shadow" cx="98" cy="148" rx="66" ry="4"/>
+  <g class="tailg"><path class="tail" d="M40 46C31 58 30 84 33 112"/><path class="tuft" d="M29 110C27 120 36 127 38 113Z"/></g>
+  <path class="leg far" d="M124 102C126 114 127 124 126 132C126 138 127 143 127 147H138C138 140 138 134 138 128C139 118 141 110 143 102Z"/>
+  <path class="leg far" d="M58 100C62 110 62 118 58 124C56 130 57 140 58 147H69C68 140 68 132 70 126C74 116 80 108 84 102Z"/>
+  <path class="leg" d="M138 100C140 112 141 122 140 130C139 136 140 142 141 147H152C152 140 153 134 152 128C153 118 156 110 158 100Z"/>
+  <path class="leg" d="M40 92C46 104 46 114 41 122C38 128 40 138 43 147H55C54 138 54 132 56 126C60 116 66 108 70 100Z"/>
+  <path class="hoof" d="M127 144h11v4h-11zM58 144h11v4H58zM141 144h11v4h-11zM43 144h12v4H43z"/>
+  <path class="hide" id="cowbodyb" d="M40 42C52 34 70 38 84 36C110 32 132 30 150 33C164 30 178 34 186 40C193 44 199 52 204 62C209 72 214 82 213 90C212 96 205 98 198 96C192 94 188 88 184 82C179 78 173 79 168 84C162 92 158 102 148 109C122 118 96 118 74 114C58 112 44 104 38 90C32 76 32 54 40 42Z"/>
+  <clipPath id="cowclipb"><use href="#cowbodyb"/></clipPath>
+  <g clip-path="url(#cowclipb)" class="patch">
+    <path d="M44 46C56 40 66 48 78 44C88 42 92 54 88 64C84 76 70 72 62 82C54 88 42 80 40 68C38 58 38 50 44 46Z"/>
+    <path d="M112 34C122 30 136 36 146 34C150 46 146 60 136 62C126 66 120 58 112 60C104 54 106 40 112 34Z"/>
+    <path d="M92 88C100 82 112 90 122 86C130 92 126 106 116 108C106 112 98 104 92 102C86 98 86 92 92 88Z"/>
+    <path d="M150 34C160 32 170 36 176 44C170 54 160 58 156 66C152 56 150 46 150 34Z"/>
+    <path class="shade" d="M30 96C60 112 110 118 170 100V130H30Z"/>
+    <path d="M185 40C194 44 200 54 199 66C193 64 186 58 182 48Z"/>
+  </g>
+  <path class="udder" d="M64 110C64 122 72 127 80 125C87 121 87 113 85 108Z"/><path class="ln" d="M70 124v4M78 125v4"/>
+  <path class="muzzle" d="M203 83C210 81 214 87 213 92C212 96 205 98 198 96C199 90 200 86 203 83Z"/>
+  <path class="horn" d="M185 40C185 34 189 31 193 33C192 36 190 40 188 42Z"/>
+  <path class="ear" d="M184 46C176 41 166 43 161 50C169 54 180 53 186 50Z"/>
+  <ellipse class="eye" cx="193" cy="58" rx="2.2" ry="2.6"/>
+  <path class="ln thin" d="M62 40c4 6 4 14 0 20M146 60c-2 12 0 24 4 34"/>
+  <path class="ln thin" d="M208 89c1 1.5 2.5 1.5 3.5 0M186 82c4-4 9-5 13-3"/>
+</g>
+
+        <g class="holstein" transform="translate(141 77) scale(1.05)">
+  <ellipse class="shadow" cx="98" cy="148" rx="66" ry="4"/>
+  <g class="tailg"><path class="tail" d="M40 46C31 58 30 84 33 112"/><path class="tuft" d="M29 110C27 120 36 127 38 113Z"/></g>
+  <path class="leg far" d="M124 102C126 114 127 124 126 132C126 138 127 143 127 147H138C138 140 138 134 138 128C139 118 141 110 143 102Z"/>
+  <path class="leg far" d="M58 100C62 110 62 118 58 124C56 130 57 140 58 147H69C68 140 68 132 70 126C74 116 80 108 84 102Z"/>
+  <path class="leg" d="M138 100C140 112 141 122 140 130C139 136 140 142 141 147H152C152 140 153 134 152 128C153 118 156 110 158 100Z"/>
+  <path class="leg" d="M40 92C46 104 46 114 41 122C38 128 40 138 43 147H55C54 138 54 132 56 126C60 116 66 108 70 100Z"/>
+  <path class="hoof" d="M127 144h11v4h-11zM58 144h11v4H58zM141 144h11v4h-11zM43 144h12v4H43z"/>
+  <path class="hide" id="cowbodya" d="M40 42C52 34 70 38 84 36C110 32 132 30 150 33C164 30 178 34 186 40C193 44 199 52 204 62C209 72 214 82 213 90C212 96 205 98 198 96C192 94 188 88 184 82C179 78 173 79 168 84C162 92 158 102 148 109C122 118 96 118 74 114C58 112 44 104 38 90C32 76 32 54 40 42Z"/>
+  <clipPath id="cowclipa"><use href="#cowbodya"/></clipPath>
+  <g clip-path="url(#cowclipa)" class="patch">
+    <path d="M44 46C56 40 66 48 78 44C88 42 92 54 88 64C84 76 70 72 62 82C54 88 42 80 40 68C38 58 38 50 44 46Z"/>
+    <path d="M112 34C122 30 136 36 146 34C150 46 146 60 136 62C126 66 120 58 112 60C104 54 106 40 112 34Z"/>
+    <path d="M92 88C100 82 112 90 122 86C130 92 126 106 116 108C106 112 98 104 92 102C86 98 86 92 92 88Z"/>
+    <path d="M150 34C160 32 170 36 176 44C170 54 160 58 156 66C152 56 150 46 150 34Z"/>
+    <path class="shade" d="M30 96C60 112 110 118 170 100V130H30Z"/>
+    <path d="M185 40C194 44 200 54 199 66C193 64 186 58 182 48Z"/>
+  </g>
+  <path class="udder" d="M64 110C64 122 72 127 80 125C87 121 87 113 85 108Z"/><path class="ln" d="M70 124v4M78 125v4"/>
+  <path class="muzzle" d="M203 83C210 81 214 87 213 92C212 96 205 98 198 96C199 90 200 86 203 83Z"/>
+  <path class="horn" d="M185 40C185 34 189 31 193 33C192 36 190 40 188 42Z"/>
+  <path class="ear" d="M184 46C176 41 166 43 161 50C169 54 180 53 186 50Z"/>
+  <ellipse class="eye" cx="193" cy="58" rx="2.2" ry="2.6"/>
+  <path class="ln thin" d="M62 40c4 6 4 14 0 20M146 60c-2 12 0 24 4 34"/>
+  <path class="ln thin" d="M208 89c1 1.5 2.5 1.5 3.5 0M186 82c4-4 9-5 13-3"/>
+</g>
+
+        <g class="ln grass"><path d="M30 246l3-8 2 8M118 250l3-9 3 9M300 252l2-8 3 8M378 244l2-7 3 7M210 254l2-6 2 6"/></g>
+        <g class="flowers"><circle cx="60" cy="240" r="2.6"/><circle cx="96" cy="250" r="2.2"/><circle cx="262" cy="248" r="2.4"/><circle cx="350" cy="236" r="2"/></g>
+        <text class="clock" x="22" y="32">05.00 น.</text>
       </svg>
       </div>
       <figcaption><b>เช้าที่ฟาร์มแม่ออน</b>เกษตรกรเริ่มรีดนมตั้งแต่ก่อนพระอาทิตย์ขึ้น ทุกวันไม่มีวันหยุด</figcaption>
@@ -140,7 +191,7 @@
 </div></section>
 
 <!-- ============ STORIES ============ -->
-<section class="sec" id="stories"><span class="tab">เรื่องเล่า</span><div class="wrap">
+<section class="sec c-paper" id="stories"><span class="tab">เรื่องเล่า</span><div class="wrap">
   <div class="intro">
     <h2>บันทึกจากฟาร์ม</h2>
     <p class="lede">เรื่องเล่าจากการลงพื้นที่ของทีม On Milk Soap</p>
@@ -202,7 +253,7 @@
 </div></section>
 
 <!-- ============ IMPACT: ONE BAR ============ -->
-<section class="sec" id="numbers"><span class="tab">ซื้อ 1 ก้อน</span><div class="wrap">
+<section class="sec c-skydeep" id="numbers"><span class="tab">ซื้อ 1 ก้อน</span><div class="wrap">
   <div class="intro">
     <h2>สบู่หนึ่งก้อน ช่วยอะไรได้</h2>
     <p class="lede">ทุกก้อนที่คุณซื้อ คือน้ำนมที่ไม่ต้องถูกเททิ้ง และรายได้ที่กลับไปถึงครอบครัวเกษตรกรโคนมแม่ออน</p>
@@ -232,7 +283,7 @@
 </div></section>
 
 <!-- ============ CIRCULAR ECONOMY ============ -->
-<section class="sec band" id="journey"><span class="tab">วงจรชุมชน</span><div class="wrap">
+<section class="sec c-pink" id="journey"><span class="tab">วงจรชุมชน</span><div class="wrap">
   <div class="intro">
     <h2>เศรษฐกิจหมุนเวียนในแม่ออน</h2>
     <p class="lede">น้ำนมที่เคยไหลทิ้ง กลายเป็นสบู่ เป็นของฝาก แล้วกลับมาเป็นรายได้ของครอบครัวเกษตรกร วนอยู่ในชุมชน</p>
@@ -265,7 +316,7 @@
 </div></section>
 
 <!-- ============ JOIN / CONTACT ============ -->
-<section class="sec" id="contact"><span class="tab">ติดต่อ</span><div class="wrap">
+<section class="sec c-brown" id="contact"><span class="tab">ติดต่อ</span><div class="wrap">
   <h2>ร่วมเป็นส่วนหนึ่งกับเรา</h2>
   <div class="join-card">
     <div>

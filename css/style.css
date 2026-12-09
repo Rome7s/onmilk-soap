@@ -283,7 +283,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   .pano.rv-img{--rr:var(--r)}
   .rv-img img{clip-path:inset(22% 4% 0 4% round var(--rr));scale:1.12;opacity:.2;
     transition:clip-path 1.3s cubic-bezier(.65,0,.2,1),scale 1.8s cubic-bezier(.2,.7,.2,1),opacity .9s ease-out;transition-delay:var(--d,0s)}
-  .rv-img.in img{clip-path:inset(0 0 0 0 round var(--rr));scale:1;opacity:1}
+  .rv-img.in img{clip-path:inset(-14px -14px -14px -14px round var(--rr));scale:1;opacity:1}
   .rv-img figcaption{opacity:0;transform:translateY(8px);transition:opacity .7s ease-out,transform .7s ease-out;transition-delay:calc(var(--d,0s) + .5s)}
   .rv-img.in figcaption{opacity:1;transform:none}
 
@@ -377,15 +377,13 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
    Same hand as the box illustration: thin brown lines on milk cream. */
 .gal .photo.art:not(.has-photo){display:block}
 .photo.art svg{--ln:var(--brown)}
-.photo.art .ln,.photo.art .cow path,.photo.art .cow rect{fill:none;stroke:var(--ln);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.photo.art .ln{fill:none;stroke:var(--ln);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .photo.art .sky-top{stop-color:light-dark(#dbe8f2,#2a3340)}
 .photo.art .sky-bot{stop-color:var(--paper)}
 .art-farm .sun circle{fill:light-dark(#f6cfb8,#c98d72)}
 .art-farm .rays path{fill:none;stroke:light-dark(#e8a58c,#c98d72);stroke-width:1.6;stroke-linecap:round}
 .art-farm .hill{fill:var(--paper);stroke:var(--ln);stroke-width:1.6;stroke-linejoin:round}
 .art-farm .hill.back{fill:light-dark(#f4efe8,#29231f)}
-.photo.art .cow .cow-body{fill:var(--paper)}
-.photo.art .cow .spot{fill:var(--ln);stroke:none}
 .art-farm .clock{font:500 13px var(--display);fill:var(--soft);letter-spacing:.04em}
 .art-pour .bg{fill:var(--paper)}
 .art-pour .can{fill:light-dark(#eef1f3,#3a3633);stroke:var(--ln);stroke-width:1.6;stroke-linejoin:round}
@@ -405,10 +403,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   @keyframes glow{from{opacity:.35}to{opacity:1}}
   .art-farm .birds{animation:drift 22s linear infinite}
   @keyframes drift{from{transform:translateX(-170px)}to{transform:translateX(260px)}}
-  .photo.art .tail{transform-box:fill-box;transform-origin:0 0;animation:sway 2.6s ease-in-out infinite alternate}
   @keyframes sway{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
-  .photo.art .cow-head{transform-box:fill-box;transform-origin:100% 0;animation:graze 5s ease-in-out infinite}
-  @keyframes graze{0%,60%,100%{transform:none}75%{transform:rotate(8deg)}}
   .art-pour .stream,.art-pour .stream-o{stroke-dasharray:14 6;animation:pour .9s linear infinite}
   .art-pour .stream.s2{stroke-dasharray:6 10;animation-duration:.7s}
   @keyframes pour{to{stroke-dashoffset:-20}}
@@ -421,4 +416,134 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
   @keyframes ripple{from{transform:scale(.3);opacity:.9}to{transform:scale(1.9);opacity:0}}
   .art-pour .puddle{transform-box:fill-box;transform-origin:20% 50%;animation:spread 8s ease-out both}
   @keyframes spread{from{transform:scaleX(.35)}}
+}
+
+/* ---------- Holstein cow (drawn in the box illustration's hand) ---------- */
+.holstein .hide,.holstein .leg,.holstein .ear{fill:#fffdf8;stroke:var(--brown);stroke-width:1.6;stroke-linejoin:round}
+.holstein .leg.far{fill:#efe8de}
+.holstein .patch path,.holstein > .patch{fill:#5a4232;stroke:none}
+.holstein .udder,.holstein .muzzle{fill:#f2b5aa;stroke:var(--brown);stroke-width:1.4}
+.holstein .hoof{fill:#4a3628}
+.holstein .horn{fill:#efe2c8;stroke:var(--brown);stroke-width:1.2}
+.holstein .eye{fill:#2b1f17}
+.holstein .tail,.holstein .ln{fill:none;stroke:var(--brown);stroke-width:1.6;stroke-linecap:round}
+.holstein .tuft{fill:#5a4232}
+.holstein .ln.thin{stroke-width:1.1}
+.holstein .patch .shade{fill:#8a6b52;opacity:.14}
+.holstein .shadow{fill:#28242120}
+.art-farm .cloud path{fill:#fffdf8;stroke:var(--brown);stroke-width:1.2;opacity:.9}
+.art-farm .flowers circle{fill:var(--pink);stroke:var(--brown);stroke-width:.8}
+.holstein.far-cow .hide,.holstein.far-cow .leg{stroke-width:3}
+@media (prefers-reduced-motion:no-preference){
+  .art-farm .cloud{animation:cloud 40s linear infinite alternate}
+  @keyframes cloud{to{transform:translateX(120px)}}
+  .holstein .tailg{transform-box:fill-box;transform-origin:80% 0;animation:sway 2.8s ease-in-out infinite alternate}
+  .holstein .ear{transform-box:fill-box;transform-origin:100% 50%;animation:flick 6s ease-in-out infinite}
+  @keyframes flick{0%,88%,100%{transform:none}92%{transform:rotate(-14deg)}96%{transform:rotate(6deg)}}
+  .far-cow .tailg{animation-delay:-1.2s}
+}
+
+/* =========================================================
+   "Bright farm" layer — colour-blocked sections joined by milk waves,
+   sticker cards with a brown offset shadow, a scrolling ribbon and a
+   spinning badge. Palette stays the logo's: sky, brown, cream, pink.
+   ========================================================= */
+:root{
+  --page:light-dark(#fff8ec,#1d1916);
+  --c-cream:light-dark(#fff8ec,#221d19);
+  --c-paper:light-dark(#fffdf9,#26201c);
+  --c-pink:light-dark(#fbe3dc,#35251f);
+  --c-sky:light-dark(#dcebf6,#1d2833);
+  --c-skydeep:light-dark(#bcd7eb,#22313f);
+  --c-brown:light-dark(#7a5a43,#3b2b21);
+  --stroke:light-dark(#4a3628,#c79a76);
+  --pop:4px 4px 0 var(--stroke);
+  --pop-lg:7px 7px 0 var(--stroke);
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24'%3E%3Cpath d='M0 24V13C20 1 40 1 60 13S100 25 120 13V24Z'/%3E%3C/svg%3E");
+}
+body{background:var(--page)}
+.c-cream{--bg:var(--c-cream)}.c-paper{--bg:var(--c-paper)}.c-pink{--bg:var(--c-pink)}
+.c-sky{--bg:var(--c-sky)}.c-skydeep{--bg:var(--c-skydeep)}.c-brown{--bg:var(--c-brown)}
+
+/* sections become full-width colour bands with a wavy milk edge on top */
+.sec,.sec.band{margin:0;border-radius:0;background:var(--bg,var(--paper));padding:clamp(64px,9vw,120px) clamp(18px,5vw,72px)}
+.sec::before{content:"";position:absolute;left:0;right:0;top:-23px;height:24px;background:var(--bg,var(--paper));
+  -webkit-mask:var(--wave) 0 0/120px 24px repeat-x;mask:var(--wave) 0 0/120px 24px repeat-x}
+.sec > .tab{position:relative;top:auto;left:auto;display:block;width:max-content;height:auto;
+  margin:0 0 26px max(0px,calc((100% - 1180px) / 2));padding:8px 18px;border-radius:999px;
+  background:var(--c-paper);border:2px solid var(--stroke);box-shadow:var(--pop);
+  font:600 14px/1.2 var(--display);letter-spacing:.02em;color:var(--brown);rotate:-2deg}
+.sec > .tab::after{display:none}
+h2{font-weight:600;color:var(--brown);text-transform:none}
+.c-brown,.c-brown h2{color:#fff8ec}
+.c-brown .lede,.c-brown .note{color:#eadfd2}
+.c-brown > .tab{color:var(--brown)}
+
+/* hero */
+.hero{padding-bottom:calc(var(--gut) + 30px)}
+.hero .card{border:2px solid #4a3628;box-shadow:8px 8px 0 #4a3628}
+.hero h1 span{color:#7a5a43}
+.hero h1 span:last-of-type{color:#2f5f8a}
+.hero .art{position:relative}
+.badge-spin{position:absolute;z-index:2;right:clamp(12px,3vw,36px);bottom:clamp(-46px,-4vw,-30px);width:clamp(96px,11vw,132px);height:auto;overflow:visible;filter:drop-shadow(3px 3px 0 #4a3628)}
+.badge-spin circle{fill:#f2aea5;stroke:#4a3628;stroke-width:2}
+.badge-spin text{font:600 10.4px var(--display);fill:#4a3628;letter-spacing:.06em}
+.badge-spin .drop path{fill:#fffdf8;stroke:#4a3628;stroke-width:2}
+.hero .card,.hero .art{overflow:visible!important}
+.hero .art-img{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--r) - 2px) calc(var(--r) - 2px) 0 0}
+
+/* scrolling ribbon */
+.ticker{position:relative;z-index:3;overflow:hidden;background:#4a3628;color:#fff8ec;rotate:-1.6deg;margin:-14px -2vw 22px;
+  border-block:2px solid #4a3628;box-shadow:0 6px 0 #2f2219}
+.ticker-in{display:flex;width:max-content}
+.ticker-in > div{display:flex;align-items:center;flex:none}
+.ticker span{font:600 clamp(16px,1.8vw,20px)/1 var(--display);padding:16px 22px;white-space:nowrap}
+.ticker i{width:12px;height:12px;border-radius:50%;background:#f2aea5;flex:none}
+.ticker + .sec::before{display:none}
+
+/* sticker cards */
+.gal .photo,.impact-card,.stat,.steps li,.heard,.join-card,.mission .portrait img,.pano img,.mosaic img,.voice .photo{
+  border:2px solid var(--stroke);box-shadow:var(--pop-lg)}
+.gal .photo,.mission .portrait img,.mosaic img,.voice .photo,.impact-card{border-radius:22px}
+.gal figure{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.gal figure:nth-child(1){rotate:-1.6deg}.gal figure:nth-child(2){rotate:1.2deg}.gal figure:nth-child(3){rotate:-.6deg}
+.gal figure:hover{transform:translateY(-6px) rotate(1deg)}
+.gal figcaption{border-top:0;padding-top:18px}
+.mission .portrait{rotate:-2deg}
+.impact{background:none;padding:0}
+.chips button{border:2px solid var(--stroke);box-shadow:var(--pop);font-weight:600;transition:transform .15s,box-shadow .15s}
+.chips button:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--stroke)}
+.chips button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--stroke)}
+.chips button[aria-pressed=true]{background:var(--brown);border-color:var(--stroke);color:#fff8ec}
+.impact-num b{color:var(--brown)}
+.nodes li{background:var(--bg)}
+.nodes i{border:2px solid var(--stroke)}
+.join-card{background:#2f2219}
+.sdg span{background:var(--c-paper);border:2px solid var(--stroke);border-left:8px solid var(--c);border-radius:12px;padding:8px 14px;box-shadow:var(--pop)}
+
+footer{margin:0;border-radius:0;background:#2f2219;color:#eadfd2;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-23px;height:24px;background:#2f2219;-webkit-mask:var(--wave) 0 0/120px 24px repeat-x;mask:var(--wave) 0 0/120px 24px repeat-x}
+footer .lab{color:#fff8ec}
+footer a{border-color:#ffffff40}
+footer .note,footer .credits{color:#cfc3b5}
+footer .credits summary{color:#fff8ec}
+
+@media (max-width:760px){
+  .gal figure{rotate:0deg!important}
+  .badge-spin{bottom:-34px}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .sec::before,footer::before{animation:milkwave 9s linear infinite}
+  @keyframes milkwave{to{-webkit-mask-position:120px 0;mask-position:120px 0}}
+  .ticker-in{animation:ticker 38s linear infinite}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+  .badge-spin text{transform-box:view-box;transform-origin:60px 60px;animation:spin 18s linear infinite}
+  @keyframes spin{to{transform:rotate(1turn)}}
+  .badge-spin .drop{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-3px) scale(1.04)}}
+  .sec > .tab{transition:rotate .3s}
+  .sec:hover > .tab{rotate:1deg}
+  .impact-card,.steps li,.stat{transition:transform .25s,box-shadow .25s}
+  .impact-card:hover,.steps li:hover,.stat:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--stroke)}
 }
