@@ -49,17 +49,37 @@ document.querySelectorAll("[data-photo]").forEach((slot) => {
   img.src = slot.dataset.photo;
 });
 
-/* ---------- Highlight the current section in the nav ---------- */
+/* ---------- Highlight the current section in the nav ----------
+   A pill glides behind the active link; on phones the row scrolls it into view. */
+const navList = document.querySelector(".nav ul");
 const links = [...document.querySelectorAll(".nav ul a")];
 const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const ind = document.createElement("span");
+ind.className = "ind";
+ind.setAttribute("aria-hidden", "true");
+navList.prepend(ind);
+navList.classList.add("has-ind");
+const moveInd = () => {
+  const a = links.find((l) => l.getAttribute("aria-current") === "true");
+  if (!a || a.parentElement.classList.contains("cta")) { ind.classList.remove("on"); return; }
+  ind.style.width = a.offsetWidth + "px";
+  ind.style.transform = `translateX(${a.parentElement.offsetLeft}px)`;
+  ind.classList.add("on");
+};
+const setCurrent = (id) => {
+  links.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + id));
+  moveInd();
+  const a = links.find((l) => l.getAttribute("href") === "#" + id);
+  if (a && navList.scrollWidth > navList.clientWidth) {
+    const li = a.parentElement;
+    navList.scrollTo({ left: li.offsetLeft - (navList.clientWidth - li.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+};
+links.forEach((a) => a.addEventListener("click", () => setCurrent(a.getAttribute("href").slice(1))));
+addEventListener("resize", moveInd);
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id));
-      });
-    },
+    (entries) => entries.forEach((e) => e.isIntersecting && setCurrent(e.target.id)),
     { rootMargin: "-45% 0px -50% 0px" }
   );
   targets.forEach((t) => io.observe(t));

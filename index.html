@@ -18,7 +18,7 @@
 <body>
 
 <nav class="nav" aria-label="เมนูหลัก"><div class="bar">
-  <a class="brand" href="#top"><img src="images/logo.jpg" alt="">On Milk Soap</a>
+  <a class="brand" href="#top"><img src="images/logo.jpg" alt=""><span>On Milk Soap</span></a>
   <ul>
     <li><a href="#top">หน้าแรก</a></li>
     <li><a href="#about">เกี่ยวกับเรา</a></li>
@@ -26,7 +26,7 @@
     <li><a href="#stories">เรื่องเล่า</a></li>
     <li><a href="#numbers">ซื้อ 1 ก้อน</a></li>
     <li><a href="#journey">วงจรชุมชน</a></li>
-    <li><a href="#contact">ติดต่อ</a></li>
+    <li class="cta"><a href="#contact">ติดต่อเรา</a></li>
   </ul>
 </div></nav>
 
@@ -83,11 +83,53 @@
   </div>
   <div class="gal">
     <figure>
-      <div class="photo" data-photo="images/gallery-1-farm.jpg" data-alt="เกษตรกรรีดนมวัวยามเช้าที่ฟาร์มแม่ออน"></div>
+      <div class="photo art" data-photo="images/gallery-1-farm.jpg" data-alt="เกษตรกรรีดนมวัวยามเช้าที่ฟาร์มแม่ออน">
+      <svg class="art-farm" viewBox="0 0 400 260" role="img" aria-label="ภาพวาดลายเส้น: พระอาทิตย์กำลังขึ้นหลังทิวเขาแม่ออน วัวกำลังเล็มหญ้าข้างโรงเรือน">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset=".75" class="sky-bot"/></linearGradient></defs>
+        <rect width="400" height="260" fill="url(#sky1)"/>
+        <g class="sun"><circle cx="292" cy="112" r="26"/><g class="rays"><path d="M292 72v-10M318 82l7-7M332 112h10M266 82l-7-7M252 112h-10"/></g></g>
+        <path class="hill back" d="M0 140c40-26 78-34 112-18s52-8 86-22 72 6 104 18 64-12 98-4v146H0z"/>
+        <path class="hill" d="M0 186c70-22 150-28 230-16s120-6 170-14v104H0z"/>
+        <g class="ln">
+          <path d="M44 186v-34l22-16 22 16v34M44 152h44M58 186v-16h16v16M66 136v-6"/>
+          <path d="M100 184v-14M116 183v-14M132 182v-14M100 175h32"/>
+          <path d="M346 176v-18m0 0c-8-2-10-14-2-20 2-8 12-6 12 2 8 4 4 16-6 18M364 175v-12m0 0c-5-2-6-10-1-13 1-5 8-4 8 1 5 3 2 11-4 12"/>
+          <path class="grass" d="M28 222l3-7 2 7M150 232l3-8 3 8M312 228l2-7 3 7M372 220l2-6 3 6"/>
+        </g>
+        <g class="cow" transform="translate(206 176)">
+          <rect class="cow-body" x="0" y="0" width="60" height="28" rx="10"/>
+          <path class="spot" d="M14 4c8-2 14 4 10 10s-14 4-14-2 0-7 4-8zM40 12c6 0 9 6 5 10s-12 2-11-3 2-7 6-7z"/>
+          <path d="M8 27v17M17 28v16M44 28v16M53 27v17"/>
+          <g class="cow-head"><path d="M3 7C-3 10-6 15-8 21"/><rect class="cow-body" x="-17" y="19" width="14" height="21" rx="6" transform="rotate(16 -10 29)"/><path d="M-5 21l7-3M-15 22l-6-2"/></g>
+          <path class="tail" d="M60 7c6 4 7 14 5 22l3 4"/>
+        </g>
+        <g class="birds ln"><path d="M150 64q5-5 10 0q5-5 10 0"/><path d="M178 52q4-4 8 0q4-4 8 0"/></g>
+        <text class="clock" x="22" y="34">05.00 น.</text>
+      </svg>
+      </div>
       <figcaption><b>เช้าที่ฟาร์มแม่ออน</b>เกษตรกรเริ่มรีดนมตั้งแต่ก่อนพระอาทิตย์ขึ้น ทุกวันไม่มีวันหยุด</figcaption>
     </figure>
     <figure>
-      <div class="photo" data-photo="images/gallery-2-milk.jpg" data-alt="น้ำนมดิบส่วนเกินจากตลาด"></div>
+      <div class="photo art" data-photo="images/gallery-2-milk.jpg" data-alt="น้ำนมดิบส่วนเกินจากตลาด">
+      <svg class="art-pour" viewBox="90 84 280 182" role="img" aria-label="ภาพวาดลายเส้น: ถังนมล้มลง น้ำนมดิบไหลทิ้งลงพื้น">
+        <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset=".75" class="sky-bot"/></linearGradient></defs>
+        <rect x="90" y="84" width="280" height="182" fill="url(#sky2)"/>
+        <path class="hill-far" d="M90 176c40-16 80-20 120-8s90 4 160-10"/>
+        <path class="ln" d="M90 214h280"/>
+        <g transform="translate(150 214) rotate(62) translate(-22 0)">
+          <path class="can" d="M-22 0V-46c0-8 10-12 12-20v-8h20v8c2 8 12 12 12 20V0z"/>
+          <path class="ln" d="M-22-14h44M-22-38h44M-14-78h28v4h-28zM-22-30c-8 0-8 12 0 12M22-30c8 0 8 12 0 12"/>
+        </g>
+        <path class="stream-o" d="M209 160c10 2 16 12 18 26s6 24 14 28"/>
+        <path class="stream" d="M209 160c10 2 16 12 18 26s6 24 14 28"/>
+        <path class="stream s2" d="M207 163c6 6 9 16 10 28s3 20 8 23"/>
+        <g class="drops"><circle cx="232" cy="190" r="2.6"/><circle cx="244" cy="196" r="2"/><circle cx="222" cy="200" r="2.2"/></g>
+        <ellipse class="puddle" cx="262" cy="217" rx="76" ry="7"/>
+        <ellipse class="ripple" cx="246" cy="216" rx="30" ry="3.5"/>
+        <ellipse class="ripple r2" cx="246" cy="216" rx="30" ry="3.5"/>
+        <g class="ln"><path d="M112 214v-18M120 214v-18M108 202h16M350 214v-24m0 0c-7-2-9-12-2-17 1-7 10-6 11 0 7 4 4 14-4 16"/><path class="grass" d="M130 226l3-7 2 7M318 228l2-7 3 7"/></g>
+      </svg>
+      </div>
       <figcaption><b>น้ำนมที่เหลือจากตลาด</b>เมื่อนมล้นตลาด น้ำนมดิบคุณภาพดีจำนวนมากต้องถูกเททิ้ง</figcaption>
     </figure>
     <figure>
