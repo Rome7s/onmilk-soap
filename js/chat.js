@@ -7,9 +7,40 @@
   const API = location.hostname.endsWith("github.io")
     ? "https://onmilk-soap.onrender.com/api/chat"
     : "/api/chat";
-  const KEY = "nongon-chat";
-  const GREETING = "สวัสดีค่ะ 🐮 หนูชื่อน้องออน วัวนมจากแม่ออนค่ะ อยากรู้อะไรเรื่องนม ฟาร์มโคนม หรือสบู่ On Milk ถามหนูได้เลยนะคะ";
-  const SUGGEST = ["ทำไมเกษตรกรต้องเทนมทิ้ง?", "น้ำนมดีต่อผิวยังไง?", "สบู่ 1 ก้อนช่วยอะไรได้บ้าง?", "แม่ออนอยู่ที่ไหน?"];
+  const LANG = (document.documentElement.lang || "th").slice(0, 2);
+  const STR = {
+    th: {
+      greeting: "สวัสดีค่ะ 🐮 หนูชื่อน้องออน วัวนมจากแม่ออนค่ะ อยากรู้อะไรเรื่องนม ฟาร์มโคนม หรือสบู่ On Milk ถามหนูได้เลยนะคะ",
+      suggest: ["ทำไมเกษตรกรต้องเทนมทิ้ง?", "น้ำนมดีต่อผิวยังไง?", "สบู่ 1 ก้อนช่วยอะไรได้บ้าง?", "แม่ออนอยู่ที่ไหน?"],
+      teaserB: "มู~ สวัสดีค่ะ", teaser: "ถามน้องออนเรื่องนมได้นะคะ", closeTeaser: "ปิดข้อความ",
+      open: "คุยกับน้องออน", dialog: "แชตกับน้องออน", name: "น้องออน", sub: "ผู้ช่วยเรื่องนมจากแม่ออน · ตอบโดย AI",
+      close: "ปิดแชต", placeholder: "พิมพ์คำถามเรื่องนม…", inputLabel: "พิมพ์คำถาม", send: "ส่ง",
+      fine: "น้องออนเป็น AI อาจตอบผิดได้ ข้อมูลสำคัญโปรดสอบถามทีมงาน",
+      error: "ขอโทษค่ะ ตอนนี้น้องออนตอบไม่ได้ ลองใหม่อีกครั้งนะคะ 🙏",
+    },
+    en: {
+      greeting: "Hi there! 🐮 I'm Nong On, a dairy cow from Mae On. Ask me anything about milk, dairy farms or On Milk soap.",
+      suggest: ["Why do farmers pour milk away?", "How is milk good for the skin?", "What does one bar help with?", "Where is Mae On?"],
+      teaserB: "Moo~ hello!", teaser: "Ask Nong On about milk", closeTeaser: "Close message",
+      open: "Chat with Nong On", dialog: "Chat with Nong On", name: "Nong On", sub: "Your milk helper from Mae On · AI answers",
+      close: "Close chat", placeholder: "Ask a question about milk…", inputLabel: "Type your question", send: "Send",
+      fine: "Nong On is an AI and can make mistakes. Please check important details with our team.",
+      error: "Sorry, Nong On can't answer right now. Please try again in a moment 🙏",
+    },
+    zh: {
+      greeting: "你好！🐮 我是来自 Mae On 的奶牛小安（Nong On）。关于牛奶、奶牛场或 On Milk 香皂，有什么都可以问我哦。",
+      suggest: ["为什么奶农要把牛奶倒掉？", "牛奶对皮肤有什么好处？", "买一块香皂能帮上什么忙？", "Mae On 在哪里？"],
+      teaserB: "哞～你好！", teaser: "关于牛奶的问题，可以问小安哦", closeTeaser: "关闭消息",
+      open: "和小安聊天", dialog: "和小安聊天", name: "小安 Nong On", sub: "来自 Mae On 的牛奶小助手 · AI 回答",
+      close: "关闭聊天", placeholder: "输入关于牛奶的问题…", inputLabel: "输入你的问题", send: "发送",
+      fine: "小安是 AI，回答可能有误。重要信息请向我们的团队确认。",
+      error: "抱歉，小安现在无法回答，请稍后再试 🙏",
+    },
+  };
+  const S = STR[LANG] || STR.th;
+  const KEY = "nongon-chat-" + LANG;
+  const GREETING = S.greeting;
+  const SUGGEST = S.suggest;
 
   // น้องออน's face — a Holstein drawn in the box illustration's brown line
   const FACE = (id) => `<svg class="no-face" viewBox="0 0 100 100" aria-hidden="true">
@@ -32,25 +63,25 @@
   root.className = "nongon";
   root.innerHTML = `
     <div class="no-teaser" role="status" hidden>
-      <button class="no-teaser-x" type="button" aria-label="ปิดข้อความ">×</button>
-      <b>มู~ สวัสดีค่ะ</b> ถามน้องออนเรื่องนมได้นะคะ
+      <button class="no-teaser-x" type="button" aria-label="${S.closeTeaser}">×</button>
+      <b>${S.teaserB}</b> ${S.teaser}
     </div>
-    <button class="no-launch" type="button" aria-expanded="false" aria-controls="no-panel" aria-label="คุยกับน้องออน">
+    <button class="no-launch" type="button" aria-expanded="false" aria-controls="no-panel" aria-label="${S.open}">
       ${FACE("l")}<span class="no-dot" aria-hidden="true"></span>
     </button>
-    <section class="no-panel" id="no-panel" role="dialog" aria-label="แชตกับน้องออน" hidden>
+    <section class="no-panel" id="no-panel" role="dialog" aria-label="${S.dialog}" hidden>
       <header class="no-head">
         <span class="no-ava">${FACE("h")}</span>
-        <div><b>น้องออน</b><small>ผู้ช่วยเรื่องนมจากแม่ออน · ตอบโดย AI</small></div>
-        <button class="no-x" type="button" aria-label="ปิดแชต">×</button>
+        <div><b>${S.name}</b><small>${S.sub}</small></div>
+        <button class="no-x" type="button" aria-label="${S.close}">×</button>
       </header>
       <div class="no-log" aria-live="polite"></div>
       <div class="no-suggest"></div>
       <form class="no-form">
-        <input type="text" name="q" maxlength="400" autocomplete="off" placeholder="พิมพ์คำถามเรื่องนม…" aria-label="พิมพ์คำถาม">
-        <button type="submit" aria-label="ส่ง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+        <input type="text" name="q" maxlength="400" autocomplete="off" placeholder="${S.placeholder}" aria-label="${S.inputLabel}">
+        <button type="submit" aria-label="${S.send}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
       </form>
-      <p class="no-fine">น้องออนเป็น AI อาจตอบผิดได้ ข้อมูลสำคัญโปรดสอบถามทีมงาน</p>
+      <p class="no-fine">${S.fine}</p>
     </section>`;
   document.body.append(root);
 
@@ -126,7 +157,7 @@
       const r = await fetch(API, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, lang: LANG }),
       });
       if (!r.ok || !r.body) throw new Error((await r.text().catch(() => "")) || "error");
       const reader = r.body.getReader(), dec = new TextDecoder();
@@ -143,7 +174,7 @@
     } catch (e) {
       dots.remove();
       if (el) el.parentElement.remove();
-      const msg = e.message && /[ก-๙]/.test(e.message) ? e.message : "ขอโทษค่ะ ตอนนี้น้องออนตอบไม่ได้ ลองใหม่อีกครั้งนะคะ 🙏";
+      const msg = LANG === "th" && e.message && /[ก-๙]/.test(e.message) ? e.message : S.error;
       bubble("assistant", msg).parentElement.classList.add("err");
       history.pop();
     } finally {

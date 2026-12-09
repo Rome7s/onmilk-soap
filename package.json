@@ -5,7 +5,8 @@
   "description": "On Milk Soap story site — static files served by a tiny Node server on Render",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "i18n": "node tools/i18n.js"
   },
   "engines": {
     "node": ">=18"

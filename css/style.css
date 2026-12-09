@@ -545,3 +545,18 @@ footer .credits summary{color:#fff8ec}
   .impact-card,.steps li,.stat{transition:transform .25s,box-shadow .25s}
   .impact-card:hover,.steps li:hover,.stat:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--stroke)}
 }
+
+/* ---------- Language switcher + Chinese fonts ---------- */
+html:lang(zh){--sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Anuphan",sans-serif;
+  --display:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Prompt",sans-serif}
+html:lang(zh) h1{font-family:"Prompt","Helvetica Neue",Arial,sans-serif}
+html:lang(zh) .badge-spin text{letter-spacing:.06em}
+.nav .lang{display:flex;flex:none;gap:2px;padding:3px;margin-left:6px;border-radius:999px;background:color-mix(in srgb,var(--band) 70%,transparent)}
+.nav .lang a{display:block;padding:7px 10px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.02em;text-decoration:none;color:var(--soft);white-space:nowrap}
+.nav .lang a:hover{color:var(--ink)}
+.nav .lang a[aria-current=page]{background:var(--ink);color:var(--paper)}
+.nav .lang a:focus-visible{outline:2px solid #2f5f8a;outline-offset:1px}
+@media (max-width:760px){
+  .nav .lang{margin-left:0;padding:2px;gap:0}
+  .nav .lang a{padding:7px 6px;font-size:11px}
+}

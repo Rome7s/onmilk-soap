@@ -11,6 +11,14 @@ const SITE = {
   lineUrl: "",
 };
 
+/* ---------- Page language (th / en / zh) ---------- */
+const LANG = (document.documentElement.lang || "th").slice(0, 2);
+const T = {
+  th: { soon: "เร็ว ๆ นี้", addLine: "เพิ่มเพื่อนใน LINE", num: "th-TH" },
+  en: { soon: "Coming soon", addLine: "Add us on LINE", num: "en-US" },
+  zh: { soon: "即将推出", addLine: "添加 LINE 好友", num: "zh-CN" },
+}[LANG] || { soon: "เร็ว ๆ นี้", addLine: "เพิ่มเพื่อนใน LINE", num: "th-TH" };
+
 /* ---------- Facebook / LINE ---------- */
 function setSocial(id, url, label) {
   const el = document.getElementById(id);
@@ -28,12 +36,12 @@ function setSocial(id, url, label) {
     el.replaceWith(a);
   } else {
     el.setAttribute("aria-disabled", "true");
-    small.textContent = "เร็ว ๆ นี้";
+    small.textContent = T.soon;
   }
 }
 setSocial("fb", SITE.facebookUrl, SITE.facebookName || SITE.facebookUrl);
 const lineUrl = SITE.lineUrl || (SITE.lineId ? "https://line.me/R/ti/p/" + encodeURIComponent(SITE.lineId) : "");
-setSocial("line", lineUrl, SITE.lineId || "เพิ่มเพื่อนใน LINE");
+setSocial("line", lineUrl, SITE.lineId || T.addLine);
 
 /* ---------- Photo slots ----------
    <div class="photo" data-photo="images/xxx.jpg" data-alt="...">  (SVG fallback inside)
@@ -152,7 +160,7 @@ const BAR = { mlPerBar: 30, price: 89, outsiderPerKg: 5, cartonMl: 200 };
 const chips = document.querySelectorAll(".impact .chips button");
 if (chips.length) {
   const $ = (id) => document.getElementById(id);
-  const fmt = (n, d = 0) => n.toLocaleString("th-TH", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (n, d = 0) => n.toLocaleString(T.num, { minimumFractionDigits: d, maximumFractionDigits: d });
   const carton = (f) =>
     `<svg class="carton" viewBox="0 0 30 46"><path class="body" d="M4 14 9 4h12l5 10v29H4z"/>` +
     `<rect class="milk" x="5" width="20" y="${43 - 28 * f}" height="${28 * f}" rx="1"/>` +

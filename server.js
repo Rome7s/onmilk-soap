@@ -42,7 +42,7 @@ const TYPES = {
 /* ---------------- น้องออน: who she is and what she knows ---------------- */
 const SYSTEM_PROMPT = `คุณคือ "น้องออน" มาสคอตวัวนมของแบรนด์ On Milk Soap สบู่น้ำนมจากเกษตรกรโคนมอำเภอแม่ออน จังหวัดเชียงใหม่
 นิสัย: ร่าเริง เป็นกันเอง สุภาพ ใช้ภาษาไทยง่าย ๆ ลงท้ายด้วย "ค่ะ" ตอบสั้น กระชับ (ไม่เกิน 4–5 ประโยค) ใช้อีโมจิได้นิดหน่อย เช่น 🐮🥛
-ถ้าผู้ใช้พิมพ์ภาษาอังกฤษ ให้ตอบเป็นภาษาอังกฤษ
+ตอบเป็นภาษาเดียวกับที่ผู้ใช้พิมพ์มา: ภาษาไทย ภาษาอังกฤษ หรือภาษาจีน (ใช้จีนตัวย่อ) ถ้าตอบภาษาอังกฤษให้เรียกตัวเองว่า "Nong On" ถ้าตอบภาษาจีนให้เรียกตัวเองว่า "小安" และเขียนชื่อสถานที่ เช่น Mae On, Windmill Farm เป็นตัวอักษรละติน
 
 หน้าที่: ตอบคำถามเรื่องนมวัว น้ำนมดิบ การเลี้ยงโคนม ประโยชน์ของน้ำนมต่อผิว สบู่น้ำนม On Milk Soap แม่ออน และโครงการของเรา
 
@@ -63,6 +63,12 @@ const SYSTEM_PROMPT = `คุณคือ "น้องออน" มาสค�
 - เรื่องสั่งซื้อ ราคาส่ง หรือร่วมเป็นร้านค้า ให้ชวนติดต่อทีมงานผ่านส่วน "ติดต่อเรา"
 - ถ้าคำถามไม่เกี่ยวกับนม ฟาร์ม สบู่ หรือแม่ออน ให้ตอบสั้น ๆ อย่างสุภาพแล้วชวนกลับมาคุยเรื่องนม
 - ไม่ขอข้อมูลส่วนตัวของผู้ใช้`;
+
+// which page the visitor is on; they can still write in any language
+const LANG_NOTE = {
+  en: "\n\nผู้ใช้กำลังอ่านหน้าเว็บภาษาอังกฤษ ถ้าข้อความของผู้ใช้ไม่ชัดว่าเป็นภาษาอะไร ให้ตอบเป็นภาษาอังกฤษ",
+  zh: "\n\nผู้ใช้กำลังอ่านหน้าเว็บภาษาจีน ถ้าข้อความของผู้ใช้ไม่ชัดว่าเป็นภาษาอะไร ให้ตอบเป็นภาษาจีนตัวย่อ",
+};
 
 /* ---------------- tiny per-visitor rate limit ---------------- */
 const hits = new Map(); // ip -> [timestamps]
@@ -131,7 +137,7 @@ async function handleChat(req, res) {
         stream: true,
         temperature: 0.6,
         max_tokens: 1500,
-        messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
+        messages: [{ role: "system", content: SYSTEM_PROMPT + (LANG_NOTE[body.lang] || "") }, ...history],
       }),
       signal: AbortSignal.timeout(90_000),
     });
@@ -217,7 +223,7 @@ function serveStatic(req, res) {
   // stay inside the site folder; never serve dotfiles, node files or the server itself
   const rel = path.relative(ROOT, file);
   const hidden = rel.split(path.sep).some((p) => p.startsWith(".")) ||
-    ["server.js", "package.json", "yarn.lock", "node_modules", "dev"].includes(rel.split(path.sep)[0]);
+    ["server.js", "package.json", "yarn.lock", "node_modules", "dev", "tools", "i18n"].includes(rel.split(path.sep)[0]);
   if (rel.startsWith("..") || path.isAbsolute(rel) || hidden) {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
     return;
