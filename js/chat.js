@@ -92,7 +92,7 @@
   try { history = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch {}
   let busy = false;
 
-  const clean = (t) => t.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "");
+  const clean = (t) => t.replace(/\*\*(.+?)\*\*/g, "$1").replace(/(^|[\s(])\*(\S[^*\n]*?)\*(?=[\s.,!?)]|$)/g, "$1$2").replace(/^#+\s*/gm, "");
   function bubble(role, text) {
     const row = document.createElement("div");
     row.className = "no-msg " + (role === "user" ? "me" : "bot");
