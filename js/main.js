@@ -182,3 +182,12 @@ if (chips.length) {
   chips.forEach((c) => c.addEventListener("click", () => render(+c.dataset.n)));
   render(1);
 }
+
+/* ---------- Language popup ---------- */
+const langBox = document.querySelector(".nav .lang");
+if (langBox) {
+  document.addEventListener("click", (e) => { if (langBox.open && !langBox.contains(e.target)) langBox.open = false; });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && langBox.open) { langBox.open = false; langBox.querySelector("summary").focus(); }
+  });
+}

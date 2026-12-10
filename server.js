@@ -21,8 +21,8 @@ const ROOT = __dirname;
 const PORT = process.env.PORT || 3000;
 const QWEN_BASE_URL = (process.env.QWEN_BASE_URL || "https://dashscope-intl.aliyuncs.com/compatible-mode/v1").replace(/\/+$/, "");
 const QWEN_MODEL = process.env.QWEN_MODEL || "qwen-plus";
-// pages allowed to call /api/chat from another address (GitHub Pages copy of the site)
-const ALLOWED_ORIGINS = ["https://rome7s.github.io"];
+// other copies of the site allowed to call /api/chat (the QR code opens onmilk-soap-site)
+const ALLOWED_ORIGINS = ["https://onmilk-soap-site.onrender.com", "https://rome7s.github.io"];
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",

@@ -20,6 +20,7 @@ module.exports = [
   ["ซื้อ 1 ก้อน", "Buy 1 bar", "买一块"],
   ["วงจรชุมชน", "Community loop", "社区循环"],
   ["ติดต่อเรา", "Contact us", "联系我们"],
+  ["เปลี่ยนภาษา · Language · 语言", "Change language · 语言", "切换语言 · Language"],
 
   // ---- hero ----
   ["น้ำนมแม่ออน 100% · ทำมือ · ไม่ต้องเททิ้ง ·", "100% Mae On milk · handmade · no waste ·", "100% Mae On 牛奶 · 手工制作 · 不再倒掉 ·"],

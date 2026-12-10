@@ -551,12 +551,28 @@ html:lang(zh){--sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft 
   --display:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Prompt",sans-serif}
 html:lang(zh) h1{font-family:"Prompt","Helvetica Neue",Arial,sans-serif}
 html:lang(zh) .badge-spin text{letter-spacing:.06em}
-.nav .lang{display:flex;flex:none;gap:2px;padding:3px;margin-left:6px;border-radius:999px;background:color-mix(in srgb,var(--band) 70%,transparent)}
-.nav .lang a{display:block;padding:7px 10px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.02em;text-decoration:none;color:var(--soft);white-space:nowrap}
-.nav .lang a:hover{color:var(--ink)}
-.nav .lang a[aria-current=page]{background:var(--ink);color:var(--paper)}
-.nav .lang a:focus-visible{outline:2px solid #2f5f8a;outline-offset:1px}
+.nav .lang{position:relative;flex:none}
+.nav .lang summary{display:flex;align-items:center;gap:5px;height:40px;padding:0 10px 0 9px;border-radius:999px;cursor:pointer;list-style:none;
+  font:600 13px/1 var(--sans);color:var(--ink);background:color-mix(in srgb,var(--band) 70%,transparent);user-select:none}
+.nav .lang summary::-webkit-details-marker{display:none}
+.nav .lang summary:hover,.nav .lang[open] summary{background:var(--band)}
+.nav .lang summary:focus-visible{outline:2px solid #2f5f8a;outline-offset:2px}
+.nav .lang summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.nav .lang summary .chev{width:10px;height:10px;stroke-width:1.8;transition:transform .2s}
+.nav .lang[open] .chev{transform:rotate(180deg)}
+.nav .lang-menu{position:absolute;right:0;top:calc(100% + 10px);min-width:150px;padding:6px;display:grid;gap:2px;z-index:20;
+  background:var(--paper);border:2px solid var(--stroke,#4a3628);border-radius:18px;box-shadow:4px 4px 0 var(--stroke,#4a3628)}
+.nav .lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;
+  font:500 15px/1 var(--sans);color:var(--ink);text-decoration:none}
+.nav .lang-menu a:hover{background:var(--band)}
+.nav .lang-menu a[aria-current=page]{background:var(--band);font-weight:600}
+.nav .lang-menu a[aria-current=page]::after{content:"";width:6px;height:10px;margin-right:2px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.nav .lang-menu a:focus-visible{outline:2px solid #2f5f8a;outline-offset:1px}
+@media (prefers-reduced-motion:no-preference){
+  .nav .lang[open] .lang-menu{animation:lang-pop .28s cubic-bezier(.3,1.5,.5,1) both;transform-origin:100% 0}
+  @keyframes lang-pop{from{opacity:0;transform:scale(.85) translateY(-6px)}}
+}
 @media (max-width:760px){
-  .nav .lang{margin-left:0;padding:2px;gap:0}
-  .nav .lang a{padding:7px 6px;font-size:11px}
+  .nav .lang summary{height:36px;padding:0 7px;gap:3px;font-size:12px}
+  .nav .lang summary .chev{display:none}
 }

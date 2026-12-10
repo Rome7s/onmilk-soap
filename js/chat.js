@@ -3,10 +3,11 @@
    which forwards to Qwen. Replies stream in word by word.
    ========================================================= */
 (() => {
-  // GitHub Pages has no server, so it borrows the Render one
-  const API = location.hostname.endsWith("github.io")
-    ? "https://onmilk-soap.onrender.com/api/chat"
-    : "/api/chat";
+    // Only the Render Web Service (onmilk-soap) runs the chat server. Every other copy of the site
+  // (onmilk-soap-site, GitHub Pages) sends questions there.
+  const API = ["onmilk-soap.onrender.com", "localhost", "127.0.0.1"].includes(location.hostname)
+    ? "/api/chat"
+    : "https://onmilk-soap.onrender.com/api/chat";
   const LANG = (document.documentElement.lang || "th").slice(0, 2);
   const STR = {
     th: {

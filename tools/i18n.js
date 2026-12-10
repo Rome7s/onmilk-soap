@@ -18,8 +18,8 @@ for (const r of rows) {
 }
 
 const LANGS = {
-  en: { col: 1, file: "en.html", lang: "en", locale: "en_US", num: "en-US" },
-  zh: { col: 2, file: "zh.html", lang: "zh-Hans", locale: "zh_CN", num: "zh-CN" },
+  en: { col: 1, file: "en.html", lang: "en", short: "EN", locale: "en_US", num: "en-US" },
+  zh: { col: 2, file: "zh.html", lang: "zh-Hans", short: "中文", locale: "zh_CN", num: "zh-CN" },
 };
 
 let failed = false;
@@ -43,8 +43,9 @@ for (const [code, L] of Object.entries(LANGS)) {
   out = out.replace('<html lang="th">', `<html lang="${L.lang}">`);
   out = out.replace('<meta property="og:locale" content="th_TH">', `<meta property="og:locale" content="${L.locale}">`);
   // language switcher: mark this page as the current one
-  out = out.replace(/(<div class="lang"[^>]*>[\s\S]*?<\/div>)/, (m) =>
-    m.replace(' aria-current="page"', "").replace(`hreflang="${L.lang}"`, `hreflang="${L.lang}" aria-current="page"`));
+  out = out.replace(/(<details class="lang">[\s\S]*?<\/details>)/, (m) =>
+    m.replace(' aria-current="page"', "").replace(`hreflang="${L.lang}" lang`, `hreflang="${L.lang}" aria-current="page" lang`)
+     .replace('<span class="lang-cur">TH</span>', `<span class="lang-cur">${L.short}</span>`));
 
   // check: no Thai left, except in comments and the "ไทย" link of the switcher
   const visible = out.replace(/<!--[\s\S]*?-->/g, "").replace(/<a [^>]*lang="th"[^>]*>[^<]*<\/a>/g, "");
